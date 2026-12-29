@@ -472,11 +472,11 @@ function lance(c,cib,zone,depart,dur,charge){const m=c.obj,type=c.type;c.obj=nul
 function voie(o,t,out){const s=o.cib==A?OS:1,mt=SUP==2&&o.zone=='haut'?(o.cib.saut||0)*s*t*t:0;
   const sv=(o.souffl||0)*4*t*(1-t);
   if(o.rico){const w=POOL+.12,y=VOIE.haut.y*s+mt,k=t<.6?t/.6:(t-.6)/.4;return out.set(mix(o.a.x,0,t)+sv,t<.6?mix(o.a.y,w,k*k*.55+k*.45)+.5*k*(1-k):mix(w,y,k)+1.5*k*(1-k),mix(o.a.z,o.cib.z0,t))}
-  const k=o.depart==o.zone?1:sm(.42,.62,t),V=VOIE[o.depart],W=VOIE[o.zone],g=n=>mix(V[n],W[n],k),b=4*t*(1-t);
+  const k=o.depart==o.zone?1:o.cache?sm(o.cache*.45,o.cache*.92,t):sm(.42,.62,t),V=VOIE[o.depart],W=VOIE[o.zone],g=n=>mix(V[n],W[n],k),b=4*t*(1-t);
   return out.set(mix(o.a.x,g('x')*s,t)+g('bx')*b+sv,mix(o.a.y,g('y')*s,t)+g('by')*b+mt,mix(o.a.z,o.cib.z0,t))}
 function volsMaj(dt){for(let i=vols.length;i--;){const o=vols[i],m=o.m;
   if(o.et=='vol'){const av=v3.copy(m.position).clone();o.t+=dt/o.dur;voie(o,Math.min(o.t,1),m.position);if(dt>0)o.vit.copy(m.position).sub(av).divideScalar(dt);
-    if(o.rico&&!o.fait&&o.t>=.6){o.fait=1;plouf(m.position.x,m.position.z);for(let q=0;q<12;q++)grain(m.position.x,POOL+.1,m.position.z,rnd(-1.6,1.6),rnd(2,4.5),rnd(-1,1),rnd(.35,.6),rnd(.07,.15),pick([0xffffff,0x8fdcec]),10);vent(900,2200,.16,.7)}OBJ[o.type].anim(m,dt,gt);if(o.cache){const h=o.t>.24&&o.t<.64;if(h==m.visible){m.visible=!h;for(let q=0;q<9;q++)grain(m.position.x+rnd(-.2,.2),m.position.y+rnd(-.2,.2),m.position.z,rnd(-1,1),rnd(-.6,1),0,rnd(.25,.45),rnd(.08,.2),pick([0xefe6d6,0x8f9be0]));vent(h?900:1500,h?300:700,.12,.3)}}
+    if(o.rico&&!o.fait&&o.t>=.6){o.fait=1;plouf(m.position.x,m.position.z);for(let q=0;q<12;q++)grain(m.position.x,POOL+.1,m.position.z,rnd(-1.6,1.6),rnd(2,4.5),rnd(-1,1),rnd(.35,.6),rnd(.07,.15),pick([0xffffff,0x8fdcec]),10);vent(900,2200,.16,.7)}OBJ[o.type].anim(m,dt,gt);if(o.cache){const h=o.t>.1&&o.t<o.cache;if(h==m.visible){m.visible=!h;for(let q=0;q<9;q++)grain(m.position.x+rnd(-.2,.2),m.position.y+rnd(-.2,.2),m.position.z,rnd(-1,1),rnd(-.6,1),0,rnd(.25,.45),rnd(.08,.2),pick([0xefe6d6,0x8f9be0]));vent(h?900:1500,h?300:700,.12,.3)}}
     if(m.visible&&(o.puff-=dt)<0){o.puff=o.charge?.016:.035;grain(m.position.x+rnd(-.1,.1),m.position.y+rnd(-.1,.1),m.position.z,0,.2,0,.32,o.charge?rnd(.13,.24):rnd(.07,.13),o.charge?pick([0xe2412a,0xff8a5c,0xefe6d6]):0xffffff)}
     if(o.cib==J){if(!sauf(o.zone))o.exp=gt;else if(o.t>.9)o.ok=true}if(o.t>=1)o.r(o)}
   else if(o.et=='cadeau'){o.t+=dt/.75;const k=Math.min(1,o.t);o.c.main.getWorldPosition(o.b);m.position.lerpVectors(o.a,o.b,k);m.position.y+=4.4*4*k*(1-k)*.6;m.rotation.z+=dt*8*(1-k);if(k>=1){m.removeFromParent();vols.splice(i,1);o.r()}}
@@ -788,7 +788,7 @@ const remous=()=>{CAN.saut=1;attends(.18).then(()=>{if(Math.abs(CAN.x)<4)bruit.c
 /* ---------- un imprévu par manche ---------- */
 // vent : pousse par rafales | pluie : ça glisse, on tient moins longtemps penché | houle : les plots tanguent | noir : la lumière saute
 const IMPS=['vent','pluie','houle','noir'],DIT_={vent:{marcel:'QUI A OUVERT LA PORTE',mina:'LE VENTILO DU CLOWN',zoltan:'UN COURANT D\'AIR',aldo:'LE VENTILO GÉANT',_:'COUP DE VENT'},pluie:{marcel:'FUITE AU PLAFOND',mina:'LA LANCE À EAU',zoltan:'PLUIE SUR SCÈNE',aldo:'EFFET PLUIE',_:'IL PLEUT'},houle:{_:'ÇA TANGUE'},noir:{solange:'UN GROS NUAGE',dede:'UN GROS NUAGE',_:'LES PLOMBS SAUTENT'}},AIDE_={vent:'Le vent te pousse : compense',pluie:'Ça glisse : esquive au dernier moment',houle:'Ça tangue : tiens-toi droit',noir:'La lumière va sauter : regarde son bras'};
-const tireImps=()=>{const l=IMPS.filter(k=>!(k=='noir'&&AD.nuit&&!D.on)),o=[];while(o.length<3)o.push(l.splice(Math.random()*l.length|0,1)[0]);if(o[1]=='houle')[o[0],o[1]]=[o[1],o[0]];return o},RAF={t:2,n:2,d:1,k:0,a:0,s:0};
+const tireImps=()=>{const l=IMPS.filter(k=>!(k=='noir'&&(AD.nuit||AD.cache)&&!D.on)),o=[];while(o.length<3)o.push(l.splice(Math.random()*l.length|0,1)[0]);if(o[1]=='houle')[o[0],o[1]]=[o[1],o[0]];return o},RAF={t:2,n:2,d:1,k:0,a:0,s:0};
 async function imprevu(){const k=E.imps?.[E.manche-1];if(!k||E.tuto)return;E.imp=k;RAF.t=RAF.n=.4;RAF.a=RAF.s=0;RAF.d=pick([-1,1]);const t=DIT_[k][AD.id]||DIT_[k]._;ecrit(t,3,'#8fdcec');message(t);hype=1.2;if(k=='vent')vent(300,1300,1.1,.6,.5,.8);if(k=='pluie')vent(5200,3800,1.3,.3,.4,.4,0,null,'highpass');if(k=='houle'){vent(180,420,1.3,.9,.6,.7);secoue=.35}if(k=='noir'){metal(90,1.1,.4,[1,1.02,2.01]);E.nuit=.8;RAF.t=4}
   gens('oh',.5,.15);await attends(.85);if(k=='noir')E.nuit=0;message('');conseil(AIDE_[k]);attends(3).then(()=>{if($('conseil').textContent==AIDE_[k])conseil('')})}
 function imprevuMaj(dt){RAF.k=0;if(!E.imp)return;RAF.t-=dt;RAF.a=Math.min(6,RAF.a+dt*(E.imp=='pluie'?280:80));
@@ -929,8 +929,10 @@ async function tourMarcel(){change('esquive');if(E.astuce){conseil(E.astuce);E.a
       const p=J.p,ou=p.lean>.45?'droite':p.lean<-.45?'gauche':p.crouch>.6?'bas':null;
       if(ou&&!(prem&&ou=='bas')&&!facile&&!don&&!spec&&type!='poule'&&Math.random()<Math.min(.9,.2+.15*d)){z=depart=ou;A.cible=arme(A,ou);await attends(.13)}}
     jette(A,depart);await attends(.1);
-    const vol=lance(A,J,z,depart,duree(type,d,spec?1.24:facile?1.12:AD.double?1.1:1),false),v=vols[vols.length-1];if(spec&&z=='haut')v.rico=1;
-    if(AD.cache&&!E.tuto&&!spec&&!vx)v.cache=1;
+    // l'objet escamoté réapparaît toujours sur sa vraie trajectoire, assez tôt pour réagir ; la boule, trop rapide, reste visible
+    const cache=AD.cache&&!E.tuto&&!spec&&!vx&&type!='boule'&&!E.nuit,lu=.66-.02*E.force,du=Math.max(duree(type,d,spec?1.24:facile?1.12:AD.double?1.1:1),cache?lu+.32:0);
+    const vol=lance(A,J,z,depart,du,false),v=vols[vols.length-1];if(spec&&z=='haut')v.rico=1;
+    if(cache)v.cache=1-lu/du;
     if(E.tuto){E.leçon=CONTRE[z];v.stop=.6}
     attends(.2).then(()=>{if(!A.wob)A.cible={}});
     const r=encaisse(vol,type);vols_.push(r);
