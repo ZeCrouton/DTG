@@ -472,7 +472,7 @@ function lance(c,cib,zone,depart,dur,charge){const m=c.obj,type=c.type;c.obj=nul
 function voie(o,t,out){const s=o.cib==A?OS:1,mt=SUP==2&&o.zone=='haut'?(o.cib.saut||0)*s*t*t:0;
   const sv=(o.souffl||0)*4*t*(1-t);
   if(o.rico){const w=POOL+.12,y=VOIE.haut.y*s+mt,k=t<.6?t/.6:(t-.6)/.4;return out.set(mix(o.a.x,0,t)+sv,t<.6?mix(o.a.y,w,k*k*.55+k*.45)+.5*k*(1-k):mix(w,y,k)+1.5*k*(1-k),mix(o.a.z,o.cib.z0,t))}
-  const k=o.depart==o.zone?1:o.cache?sm(o.cache*.45,o.cache*.92,t):sm(.42,.62,t),V=VOIE[o.depart],W=VOIE[o.zone],g=n=>mix(V[n],W[n],k),b=4*t*(1-t);
+  const k=o.depart==o.zone?1:o.cache?sm(o.cache*.45,o.cache*.92,t):sm((o.tour||.52)-.1,(o.tour||.52)+.1,t),V=VOIE[o.depart],W=VOIE[o.zone],g=n=>mix(V[n],W[n],k),b=4*t*(1-t);
   return out.set(mix(o.a.x,g('x')*s,t)+g('bx')*b+sv,mix(o.a.y,g('y')*s,t)+g('by')*b+mt,mix(o.a.z,o.cib.z0,t))}
 function volsMaj(dt){for(let i=vols.length;i--;){const o=vols[i],m=o.m;
   if(o.et=='vol'){const av=v3.copy(m.position).clone();o.t+=dt/o.dur;voie(o,Math.min(o.t,1),m.position);if(dt>0)o.vit.copy(m.position).sub(av).divideScalar(dt);
@@ -930,9 +930,9 @@ async function tourMarcel(){change('esquive');if(E.astuce){conseil(E.astuce);E.a
       if(ou&&!(prem&&ou=='bas')&&!facile&&!don&&!spec&&type!='poule'&&Math.random()<Math.min(.9,.2+.15*d)){z=depart=ou;A.cible=arme(A,ou);await attends(.13)}}
     jette(A,depart);await attends(.1);
     // l'objet escamoté réapparaît toujours sur sa vraie trajectoire, assez tôt pour réagir ; la boule, trop rapide, reste visible
-    const cache=AD.cache&&!E.tuto&&!spec&&!vx&&type!='boule'&&!E.nuit,lu=.66-.02*E.force,du=Math.max(duree(type,d,spec?1.24:facile?1.12:AD.double?1.1:1),cache?lu+.32:0);
+    const cache=AD.cache&&!E.tuto&&!spec&&!vx&&type!='boule'&&!E.nuit,lu=.66-.02*E.force,du=Math.max(duree(type,d,spec?1.24:facile?1.12:AD.double?1.1:1),cache?lu+.32:type=='poule'?.95:0);
     const vol=lance(A,J,z,depart,du,false),v=vols[vols.length-1];if(spec&&z=='haut')v.rico=1;
-    if(cache)v.cache=1-lu/du;
+    if(cache)v.cache=1-lu/du;else if(type=='poule')v.tour=Math.min(.52,1-(lu-.04)/du); // la poule tourne assez tôt pour qu'on la suive
     if(E.tuto){E.leçon=CONTRE[z];v.stop=.6}
     attends(.2).then(()=>{if(!A.wob)A.cible={}});
     const r=encaisse(vol,type);vols_.push(r);
