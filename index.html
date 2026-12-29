@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DTG</title>
+<meta name="theme-color" content="#fff6e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DTG">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <meta name="claude:search" content="Jeu de duel au tour par tour en 3D cel shading à l'encre, façon jeux d'été télévisés au bord d'un bassin. Deux candidats perchés sur des plots se lancent une poêle, une pastèque, une poule, une tarte ou un frigo, et esquivent avec un corps qui suit le doigt : se baisser, sauter, se pencher. Six adversaires aux règles différentes, en deux manches gagnantes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Big+Shoulders+Display:wght@800;900&display=swap">
 <style>
@@ -118,11 +125,12 @@ button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 #go{font:900 32px/1 var(--big);background:var(--red);color:var(--paper);padding:18px 24px 20px;flex:1;text-align:left}
 #go:disabled{opacity:.75}#lance{display:flex;gap:6px;max-width:420px}#duo{font:900 24px/1 var(--big);background:var(--paper);padding:0 18px;white-space:nowrap}#duo:active{background:var(--ink);color:var(--paper)}#code{display:flex;align-items:center;justify-content:space-between;background:var(--paper);max-width:420px;margin-bottom:10px;padding:6px 6px 6px 16px;font:900 24px/1 var(--big)}#code[hidden]{display:none}#code input{width:132px;height:48px;border:0;border-radius:0;background:#1b122014;color:var(--ink);font:900 32px/1 var(--big);letter-spacing:.12em;text-align:center;user-select:text;-webkit-user-select:text}#code input:focus{outline:3px solid var(--ink)}#code input::placeholder{color:#1b122059}
 #go:active{background:var(--paper);color:var(--ink)}
+#menu #inst{position:absolute;right:22px;top:calc(30px + env(safe-area-inset-top));height:44px;padding:0 14px 2px 10px;display:flex;align-items:center;gap:7px;background:var(--paper);font:900 20px/1 var(--big)}#menu #inst[hidden]{display:none}#inst:active{background:var(--ink);color:var(--paper)}#inst svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}
 /* téléphone couché : les cartes à droite, le menu à gauche, les personnages au milieu */
 @media (max-height:480px) and (orientation:landscape){#tray{margin-right:12px;max-width:min(330px,42vw)}#row button{height:78px}#row img{height:46px}#menu{margin-left:0;max-width:none}#menu h1{font-size:84px}#menu .res{font-size:60px}#choix,#lance,#code,#menu p{max-width:min(320px,40vw)}#code{font-size:20px}#code input{width:104px;height:40px;font-size:26px}#choix h2{font-size:32px}#choix span{font-size:16px}#go{font-size:28px;padding:14px 16px 16px}#duo{font-size:20px;padding:0 12px}}
 @media (prefers-reduced-motion:reduce){.pv i.der,#dir,#lines.on{animation:none}}
 </style>
-<div id="menu"><h1 id="titre">DTG</h1><div><div id="choix"><button id="prec" aria-label="Adversaire précédent"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div><h2 id="qui"></h2><span id="role"></span></div><button id="suiv" aria-label="Adversaire suivant"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><p id="sous"></p><label id="code" hidden>J'ai un code<input id="chiffres" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" enterkeyhint="go"></label><div id="lance"><button id="go" disabled>Chargement</button><button id="duo">À deux</button></div></div></div>
+<div id="menu"><button id="inst" hidden><svg viewBox="0 0 24 24"><path d="M12 3v11M6.500 9l5.500 5.500L17.500 9M4 20h16"/></svg>Installer</button><h1 id="titre">DTG</h1><div><div id="choix"><button id="prec" aria-label="Adversaire précédent"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div><h2 id="qui"></h2><span id="role"></span></div><button id="suiv" aria-label="Adversaire suivant"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><p id="sous"></p><label id="code" hidden>J'ai un code<input id="chiffres" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" enterkeyhint="go"></label><div id="lance"><button id="go" disabled>Chargement</button><button id="duo">À deux</button></div></div></div>
 
 <script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
@@ -1052,7 +1060,7 @@ async function tourDefense(){D.att=false;change('esquive');E.nM++;E.dmax=0;D.dit
 function duoMaj(rd){if(!D.on)return;A.danse=clamp((A.danse||0)+(D.att&&A.dz?rd*8:-rd*12));if(E.mode!='esquive'||(D.pause=(D.pause||0)-rd)>0)return;D.pause=.05;
   const g=J.glisse>0,c=g?{x:0,y:0}:J.cmd||{x:0,y:0},m={t:'corps',x:+c.x.toFixed(2),y:+c.y.toFixed(2),d:J.danse>.5?1:0,g:g?1:0},s=JSON.stringify(m);if(s!=D.dit){D.dit=s;envoie(m)}}
 async function partage(){const url=location.origin+location.pathname,text='Un duel sur DTG ? Mon code : '+D.code;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);if(D.etape=='attente'&&!D.on)$('sous').textContent='Message copié. Garde cette page ouverte.'}}catch{}}
-function duoMenu(){const e=D.etape,g=$('go'),s=$('sous');$('duo').textContent=D.on?'Quitter':e?'Retour':'À deux';$('choix').hidden=D.on||e=='attente';$('code').hidden=e!='choix';g.disabled=D.on?D.moi:e=='attente'&&!(D.hote&&D.pret);
+function duoMenu(){majInst();const e=D.etape,g=$('go'),s=$('sous');$('duo').textContent=D.on?'Quitter':e?'Retour':'À deux';$('choix').hidden=D.on||e=='attente';$('code').hidden=e!='choix';g.disabled=D.on?D.moi:e=='attente'&&!(D.hote&&D.pret);
   if(!e||D.on)return;$('role').textContent='Ton personnage';
   if(e=='choix'){g.textContent='Créer un code';s.textContent=''}
   else if(!D.hote){g.textContent='Connexion';s.textContent='Je cherche ton adversaire.'}
@@ -1084,7 +1092,7 @@ function bouge(){if(!doigt)return;const x=doigt.x-doigt.x0,y=doigt.y-doigt.y0,r=
   const f=v=>Math.sign(v)*clamp((Math.abs(v)-5)/r);let a=f(x),b=Math.max(0,f(y)),l=Math.hypot(a,b);if(l>1){a/=l;b/=l}J.cmd={x:a,y:b}}
 let tape={t:-1e3,x:0,y:0};
 const fin=e=>{if(!doigt||e&&e.pointerId!=doigt.id)return;const n=performance.now();if(E.mode!='vise'&&n-doigt.t<250&&Math.hypot(doigt.x-doigt.sx,doigt.y-doigt.sy)<16)tape={t:n,x:doigt.x,y:doigt.y};doigt=null;J.cmd={x:0,y:0};if(E.mode=='vise')lacher()};
-addEventListener('pointerdown',e=>{audio();if(e.target.closest('#go,#duo,#son,#choix,#code')||doigt)return;if(visable()&&Math.hypot(e.clientX-SO.x,e.clientY-SO.y)<56){tireSeau();return}const n=performance.now();if(E.mode=='vise')E.orig=null;doigt={t:n,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sx:e.clientX,sy:e.clientY,danse:E.mode!='vise'&&n-tape.t<320&&Math.hypot(e.clientX-tape.x,e.clientY-tape.y)<60};trace=[[performance.now(),e.clientY]]});
+addEventListener('pointerdown',e=>{audio();if(e.target.closest('#go,#duo,#son,#choix,#code,#inst')||doigt)return;if(visable()&&Math.hypot(e.clientX-SO.x,e.clientY-SO.y)<56){tireSeau();return}const n=performance.now();if(E.mode=='vise')E.orig=null;doigt={t:n,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sx:e.clientX,sy:e.clientY,danse:E.mode!='vise'&&n-tape.t<320&&Math.hypot(e.clientX-tape.x,e.clientY-tape.y)<60};trace=[[performance.now(),e.clientY]]});
 addEventListener('pointermove',e=>{if(!doigt||e.pointerId!=doigt.id)return;doigt.x=e.clientX;doigt.y=e.clientY;bouge()});
 addEventListener('pointerup',fin);addEventListener('pointercancel',e=>{if(doigt&&e.pointerId==doigt.id){doigt=null;J.cmd={x:0,y:0};viser(null)}});
 const FL={ArrowUp:'haut',ArrowDown:'bas',ArrowLeft:'gauche',ArrowRight:'droite'};
@@ -1098,7 +1106,34 @@ $('son').onclick=()=>{muet=!muet;$('onde').setAttribute('d',muet?'M16 9.5l5 5M21
 function fiche(garde){$('qui').textContent=AD.nom;$('role').textContent=battus.has(AD.id)?AD.role+' · battu'+(['solange','mina'].includes(AD.id)?'e':''):AD.role;if(!garde){$('titre').className='';$('titre').innerHTML='DTG';$('sous').textContent='';$('go').textContent='Jouer'}duoMenu()}
 let vire=0;async function tourne(k){if(E.mode!='menu'||vire)return;audio();vire=1;const n=(iA+k+ADVS.length)%ADVS.length;try{await sculpture(ADVS[n].id)}catch{vire=0;return}vire=0;if(E.mode!='menu')return;soigne();adversaire(n);neuf_();fiche();bruit.tap();lignes();hype=.7;poing=-5;try{localStorage.ploufAdv=iA}catch{}}
 $('prec').onclick=()=>tourne(-1);$('suiv').onclick=()=>tourne(1);
-$('go').onclick=()=>{if(E.mode!='menu'||goDuo())return;E.mode='';audio();match()};
+$('go').onclick=()=>{if(E.mode!='menu'||goDuo())return;audio();if(appliqueMaj('1'))return;E.mode='';match()};
+
+/* ---------- installation sur l'écran d'accueil ---------- */
+// rien de tout ça quand le jeu est affiché dans une autre page
+var EN_LIGNE=location.protocol.startsWith('http')&&self===top,invite=null;
+function majInst(){$('inst').hidden=!EN_LIGNE||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!D.etape||D.on||$('titre').className=='res'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;majInst()});
+addEventListener('appinstalled',()=>{invite=null;$('inst').hidden=true;if(E.mode=='menu')$('sous').textContent='DTG est installé.'});
+$('inst').onclick=async()=>{if(invite){const i=invite;invite=null;i.prompt();if((await i.userChoice).outcome=='accepted')$('inst').hidden=true;return}
+  // pas d'installation directe (iPhone, Firefox) : on montre le chemin
+  $('sous').textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?'Touche Partager, puis « Sur l\'écran d\'accueil ».':'Ouvre le menu du navigateur, puis « Installer » ou « Ajouter à l\'écran d\'accueil ».'};
+
+/* ---------- mise à jour automatique ---------- */
+// même ouverte en arrière-plan, l'app repère une nouvelle version, la range en entier dans la copie locale, puis se recharge :
+// au menu quand on n'y touche pas, ou en lançant une partie. Jamais pendant un match ni un duel.
+var MAJ={vue:0,charge:false,minuteur:0,doigt:-9e3},ICI=Date.parse(document.lastModified)+1000;
+const dateDe=r=>Date.parse(r?.headers.get('last-modified'))||0,direct=(o,s)=>fetch(location.pathname+'?maj='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(s*1000),...o});
+async function chercheMaj(){if(!EN_LIGNE||MAJ.charge)return;MAJ.charge=true;clearTimeout(MAJ.minuteur);let ok=true;
+  if(!document.hidden&&!MAJ.vue)try{const coffre=await self.caches.open('dtg'),la=await coffre.match('./');
+    if(dateDe(la)>ICI)MAJ.vue=dateDe(la); // déjà téléchargée
+    else{const r=await direct({method:'HEAD'},15);if(!r.ok)throw r.status;
+      if(dateDe(r)>ICI){const n=await direct({},120),t=await n.clone().text();if(!n.ok||dateDe(n)<=ICI||!t.includes('</html>'))throw 'incomplet';await coffre.put('./',n);MAJ.vue=dateDe(n)}}}
+  catch{ok=false}
+  MAJ.charge=false;MAJ.minuteur=setTimeout(chercheMaj,ok?30000:8000)}
+// trois essais au plus par version, pour ne jamais tourner en rond ; suite : relancer la partie après le rechargement
+function appliqueMaj(suite=''){try{if(!MAJ.vue||!navigator.serviceWorker?.controller)return false;const[v,k]=(sessionStorage.dtgMaj||'').split(' '),n=+v===MAJ.vue?+k||0:0;if(n>2)return false;sessionStorage.dtgMaj=MAJ.vue+' '+(n+1);sessionStorage.dtgSuite=suite}catch{return false}location.reload();return true}
+if(EN_LIGNE){addEventListener('pointerdown',()=>{MAJ.doigt=performance.now()},true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chercheMaj()});for(const n of['online','pageshow'])addEventListener(n,chercheMaj);
+  setInterval(()=>{if(MAJ.vue&&!document.hidden&&E.mode=='menu'&&!D.etape&&!D.on&&performance.now()-MAJ.doigt>($('titre').className=='res'?12000:1500))appliqueMaj()},1000);setTimeout(chercheMaj,1500)}
 
 /* ---------- boucle ---------- */
 const mire=[0,0];
@@ -1149,6 +1184,7 @@ ecrit('DTG');
 {const s=new T.Scene(),k=new T.PerspectiveCamera(30,1,.1,20);k.position.set(.9,.7,3);const l=new T.DirectionalLight(0xffffff,2.3);l.position.set(3,5,4);s.add(l);R.setClearColor(0,0);R.setPixelRatio(1);R.setSize(176,176,false);OUT.uniforms.asp.value=1;OUT.uniforms.w.value=.012;px.value=1.4;
  for(const t in OBJ){const m=OBJ[t].mk();if(t=='poele')m.rotation.z=.7;if(t=='tarte')m.rotation.set(.75,-.4,0);if(t=='boomerang')m.rotation.z=.5;if(t=='theiere')m.rotation.set(.25,-.3,0);if(t=='carton'){m.rotation.set(.35,-.5,0);m.scale.setScalar(.95)}if(t=='quille')m.rotation.z=-.6;if(t=='boule')m.scale.setScalar(1.6);if(t=='frigo'){m.rotation.z=-1.4;m.rotation.y=-.5;m.scale.setScalar(.72)}if(t=='poule'){m.rotation.y=.9;m.userData.ailes.forEach(a=>a.rotation.z=-a.userData.s*1.1)}const b=new T.Box3().setFromObject(m).getCenter(new T.Vector3());k.lookAt(b);s.add(m);R.render(s,k);icones[t]=$('c').toDataURL();s.remove(m)}OUT.uniforms.w.value=.0058}
 taille();maj();cartes();$('go').disabled=false;$('go').textContent='Jouer';fiche();requestAnimationFrame(image);
+if(EN_LIGNE)try{navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});const s=sessionStorage.dtgSuite;delete sessionStorage.dtgSuite;if(s&&E.mode=='menu')$('go').click()}catch{}
 window.plouf={support,get SUP(){return SUP},instable,sauf,get vue(){return vue},set vue(v){vue=v},R,RAF,CAN,FOULE,LIEU,confettis,tombe,debout,esquive,imprevu,pressionMaj,bruit,gens,sons:()=>({AC,vol}),attends,vite,montee,get gt(){return gt},vaPalier,mesure,FLU,get palier(){return palier},D,VU,OBJ,colle,decolle,seauVa,seauSurToi,tireSeau,visable,retire,finManche,neuf_,STYLES,sculpture,joue_,jette,arme,adversaire,ADVS,get AD(){return AD},get A(){return A},lumiere,touche,cadeau,ecrit,lance,enMain,E,J,vols,CONTRE,sauter,viser,lacher};
 </script>
 </body>
