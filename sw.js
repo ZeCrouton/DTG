@@ -17,7 +17,8 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE); await c.addAll(['./', ...ICONES]);
     // le reste ne bloque pas l'installation : ce qui manque sera rangé à la première utilisation
-    await Promise.allSettled([...PERSOS.map((f) => c.add(f)), ...DEHORS.map(lib)]);
+    const n = navigator.connection, lent = n?.saveData || /2g|3g/.test(n?.effectiveType || '');
+    await Promise.allSettled([...(lent ? [] : PERSOS).map((f) => c.add(f)), ...DEHORS.map(lib)]);
     try { const css = await (await lib(DEHORS[2])).text(); await Promise.allSettled([...css.matchAll(/\/\* latin \*\/[^}]*?url\((https:[^)]+)\)/g)].map((m) => lib(m[1]))); } catch { /* police de secours */ }
   })());
 });
