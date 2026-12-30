@@ -737,9 +737,9 @@ function touche(o,i){const c=i?A:J,ty=o.type,p=o.m.position;(E.coup||=[])[i]=ty;
   etoile.position.copy(p);etoile.position.z+=i?.7:.5;etoile.k=(i?1.45:1.15)*(ty=='frigo'?1.35:1);etoile.rot=rnd(6);etoile.t=0;etoile.visible=true;
   secoue=(i?.55:.8)*(ty=='frigo'?1.35:1);hype=1.2;const arret=ty=='frigo'?.28:['boule','pasteque','quille','trophee'].includes(ty)?.2:.15;poing=calme?-8:-15;cible_.copy(p);temps(.02,arret);setTimeout(()=>temps(ko?.13:.4,ko?.75:.18),arret*1000+5);if(ko)vue=i?'zoom':'moi';
   c.wob=1;encaissement(c,o.zone);tasse(c,3.5,o.zone=='gauche'?1.3:o.zone=='droite'?-1.3:pick([-1,1])*.8);c.p.lean+=o.zone=='gauche'?.45:o.zone=='droite'?-.45:0;c.garde=null;c.esq=null;c.cible={};c.coup=o.zone;if(ty!='bombe')marque(c,ty);if(i)colle(c,ty);else{colle(c,ty);danseBilan(1)}
-  if(ty=='tarte'){if(i)A.aveugle=Math.max(2,A.aveugle||0);else if(!J.colle){const e=$('creme');e.className='';e.offsetWidth;e.className='on'}}
+  if(ty=='tarte'){if(i)A.aveugle=Math.max(2,A.aveugle||0);else if(!J.colle)salit('creme','on',2.3)}
   if(i&&!D.on&&!ko){if(ty=='carton'){A.penche=1;tasse(A,3,pick([-1.5,1.5]))}if(ty=='theiere')A.brule=1}
-  eclate(ty,p);if(ty=='pasteque'&&!i){const e=$('jus');e.className='over';e.offsetWidth;e.className='over on'}if(['poele','boule','frigo','quille','trophee'].includes(ty))sonne(c);if(deg&&o.zone=='haut'&&Math.random()<.35)dents(c);crie(i?'lui':'toi');
+  eclate(ty,p);if(ty=='pasteque'&&!i)salit('jus','over on',1.5);if(['poele','boule','frigo','quille','trophee'].includes(ty))sonne(c);if(deg&&o.zone=='haut'&&Math.random()<.35)dents(c);crie(i?'lui':'toi');
   if(i){public_(ty=='trophee'&&!D.on?.4:.13);if(ty=='trophee')confettis(OZ+2,25);ecrit(ko?'PLOUF':pick({poele:['EN PLEINE POIRE','APPLAUDISSEZ'],pasteque:['5 FRUITS PAR JOUR','APPLAUDISSEZ'],poule:['UNE POULE','PAUVRE BÊTE'],tarte:['DESSERT OFFERT','APPLAUDISSEZ'],boomerang:['BIEN VU','APPLAUDISSEZ'],theiere:['UN NUAGE DE LAIT ?','SERVICE EN PORCELAINE'],carton:['LIVRAISON EFFECTUÉE','COLIS REÇU'],quille:['STRIKE','APPLAUDISSEZ'],chapeau:['CHAPEAU','APPLAUDISSEZ'],trophee:['PREMIER PRIX','APPLAUDISSEZ'],boule:['CARREAU','APPLAUDISSEZ'],bombe:['ELLE EST À TOI'],pompe:['GONFLÉ À BLOC'],fiole:['QUELLE TÊTE'],canne:['ÇA MORD'],frigo:['C\'ÉTAIT UN FRIGO']}[ty]),1.6)}
   else ecrit(ty=='bombe'&&!deg?'ELLE EST SUR TOI':ty=='canne'?'ACCROCHÉ':!deg?'ÇA COMPTE PAS':ko?'PLOUF':pick(['OUILLE','NE RIEZ PAS','ÇA PIQUE','PAGE DE PUB ?']),1.6);
   o.et='rebond';o.vit.set(rnd(-2,2),5.5,i?2.5:-2.5);navigator.vibrate?.(i?25:VIBRE[ty]||70)}
@@ -1058,7 +1058,7 @@ const COLLE={
  pasteque(c){const g=G(c.tete,0,.17,.01),m=OBJ.pasteque.mk();m.rotation.z=Math.PI/2;m.scale.set(.74,.86,.86);g.add(m);if(c==A)for(const s of[-1,1])M(g,sph,INK,s*.115,.03,.3,{s:[.062,.085,.05],out:0,flat:1});return g},
  tarte(c){const g=G(c.tete,0,.17,.12);M(g,loft([[-.02,.27,.27],[.04,.25,.25],[.1,.16,.16],[.15,.05,.05]],1,18),0xefe6d6,0,0,0,{r:[Math.PI/2,0,0]});M(g,loft([[-.05,.29,.29],[-.02,.3,.3]],1,18),0xb98a4a,0,0,0,{r:[Math.PI/2,0,0]});M(g,sph,0xe2412a,0,0,.19,{s:[.055,.055,.055]});return g}};
 function colle(c,type){if(c.colle||E.tuto||!E.pv[c==J?0:1])return;if(--c.nc>0||!COLLE[type])return;c.nc=rnd(4,7)|0;
-  c.colle={type,vu:0,t:.8,g:COLLE[type](c)};if(c==J){if(type=='pasteque')$('melon').hidden=false;if(type=='tarte')$('creme').className='reste'}else A.aveugle=3;
+  c.colle={type,vu:0,t:.8,g:COLLE[type](c)};if(c==J){if(type=='pasteque')$('melon').hidden=false;if(type=='tarte'){const e=$('creme');e.style.filter='';e.className='reste'}}else A.aveugle=3;
   attends(.55).then(()=>{ecrit('ÇA RESTE COLLÉ',1.8,'#ffcf5c');if(c==J&&!D.on&&c.colle)conseil(SECOUE);if(c==A)dit(pick(type=='poule'?['Descends de là !','Elle me couve !']:['Qui a éteint ?','J\'y vois plus rien !']),1.6)})}
 function decolle(c){const k=c.colle;if(!k)return;c.colle=null;const p=k.g.getWorldPosition(new T.Vector3());k.g.removeFromParent();if(c==J){$('melon').hidden=true;$('creme').className=''}else A.aveugle=0;if(c.chute)return;
   const m=OBJ[k.type].mk();S.add(m);m.position.copy(p);vols.push({m,type:k.type,et:'passe',vit:new T.Vector3(rnd(2,3.4)*pick([-1,1]),k.type=='poule'?4.6:2.6,c==J?-1:1)});bruit[k.type]()}
@@ -1066,8 +1066,16 @@ const usure=c=>{if(c.colle&&c.colle.vu++)decolle(c)};
 
 // se secouer : gauche, droite, vite ; pendant ce temps on esquive mal
 const SECOUE='Secoue-toi : gauche, droite, vite',SE={n:0,s:0,t:0};
-function secoueMaj(){if(!J.colle||D.on||E.mode!='esquive'){SE.n=SE.s=0;return}const x=J.cmd?.x||0,s=Math.abs(x)>.6?Math.sign(x):0;if(!s||s==SE.s)return;SE.n=gt-SE.t<.5?SE.n+1:1;SE.s=s;SE.t=gt;if(SE.n<3)return;
-  J.tete.getWorldPosition(tv);eclateur(J.colle.type,tv);son('file2',{g:.5});if(SE.n<5)return;SE.n=0;appris('secoue');conseil('');decolle(J);ecrit('BON DÉBARRAS',1.5,'#ffcf5c');bruit.public(.35);public_(.1);hype=1}
+// ce qui bouche la vue (crème, jus, eau, objet collé) part avec le même geste, en esquivant comme en visant
+const ESSUIE='Essuie-toi : gauche, droite, vite',SALE=['creme','jus','eau'];
+function salit(id,classe,duree){const e=$(id);e.style.filter='';e.className='';e.offsetWidth;e.className=classe;conseil(ESSUIE);attends(duree).then(()=>{if($('conseil').textContent==ESSUIE)conseil('')})}
+function secoueMaj(){const x=E.mode=='esquive'?J.cmd?.x||0:E.mode=='vise'&&doigt?{gauche:-1,droite:1}[E.aim]||0:0,s=Math.abs(x)>.6?Math.sign(x):0;if(!s||s==SE.s)return;SE.n=gt-SE.t<(E.mode=='vise'?.8:.5)?SE.n+1:1;SE.s=s;SE.t=gt;
+  const colle=!D.on&&J.colle,sales=SALE.map($).filter(e=>e.className&&getComputedStyle(e).opacity>.05);if(SE.n<3||!colle&&!sales.length)return;
+  son('file2',{g:.5});if(colle){J.tete.getWorldPosition(tv);eclateur(colle.type,tv)}
+  if(SE.n<5){for(const e of sales)e.style.filter=`opacity(${1-(SE.n-2)*.3})`;return}
+  SE.n=0;appris('secoue');conseil('');for(const e of sales){e.className='';e.style.filter=''}if(colle)decolle(J);ecrit('BON DÉBARRAS',1.5,'#ffcf5c');bruit.public(.35);public_(.1);hype=1;
+  // on visait : ce geste-là n'était pas un tir, il faut reposer le doigt
+  if(E.mode=='vise'){doigt=null;viser(null)}}
 const eclateur=(ty,p)=>{for(let q=0;q<5;q++)grain(p.x+rnd(-.3,.3),p.y+rnd(-.1,.4),p.z,rnd(-2,2),rnd(.5,2.5),rnd(-1,1),rnd(.4,.8),rnd(.05,.12),{pasteque:0xe2412a}[ty]||0xefe6d6,ty=='poule'?1:8)};
 
 // coup de boule : une seule tentative par objet, tir haut seulement ; chaque objet a sa façon de finir
@@ -1083,7 +1091,7 @@ function coupDeBoule(o){const ty=o.type,p=o.m.position.clone(),n=BOSSE.includes(
   joue_(J,[[0,{hx:.95,bend:1.05,crouch:.2,rx:1.1,lx:1.1,rz:-.8,lz:.8,re:-.1,le:-.1}],[.3,{hx:.6,bend:.6,rx:.7,lx:.7,rz:-1,lz:1}],[.75]]);
   etoile.position.copy(p);etoile.position.z+=.4;etoile.k=.85;etoile.rot=rnd(6);etoile.t=0;etoile.visible=true;sonne(J);message(n>1?'Deux bosses !':'Coup de tête !');const titre=$('msg').textContent;attends(.9).then(()=>{if($('msg').textContent==titre)message('')});
   if(ty!='boomerang'&&!vols.some(v=>v!=o&&v.cib==J&&v.et=='vol'))coupe_('boule');navigator.vibrate?.(30);
-  if(ty!='bombe')marque(J,ty=='trophee'?'poele':ty);if(ty=='tarte'&&!J.colle){const e=$('creme');e.className='';e.offsetWidth;e.className='on'}
+  if(ty!='bombe')marque(J,ty=='trophee'?'poele':ty);if(ty=='tarte'&&!J.colle)salit('creme','on',2.3);
   if(GARDES.includes(ty))ote(o);
   else if(ty!='boomerang'){const haut=ty=='quille';o.et='rebond';o.vit.set(pick([-1,1])*(haut?1.3:4.2),haut?9:6,haut?-.6:-14);if(!haut)attends(.88).then(()=>{if(ote(o)){eclate(ty,o.m.position);bruit[ty]();gens('rire',.5);hype=1.7}})}
   if(n==2){J.wob=.8;J.pousse=pick([-1,1])*.3}
@@ -1121,7 +1129,7 @@ async function seauCogne(type,i){$('cad').hidden=true;if(!LOURD.includes(type)||
   if(!seau.visible)return;if(!i){conseil('');if(Math.abs(J.p.lean)>.42){ecrit('AU SEC',1.6);bruit.ok();public_(.15);SO.et='haut';SO.t=0;await attends(.5);return}}
   E.pv[i]=Math.max(0,E.pv[i]-1);maj();dire(`Vies : toi ${E.pv[0]}, ${nomA()} ${E.pv[1]}`);c.wob=1;c.p.lean+=pick([-.6,.6]);sonne(c);secoue=.6;bruit.poele();son('plouf',{r:1.25,g:.7});
   for(let k=0;k<30;k++)grain(seau.position.x+rnd(-.3,.3),seau.position.y+rnd(-.3,.3),seau.position.z+rnd(-.2,.2),rnd(-2,2),rnd(.5,3),rnd(-1,1),rnd(.45,.8),rnd(.08,.18),pick([0x35b3cf,0x8fdcec,0xffffff]),9);
-  if(!i)$('eau').className='on';ecrit('UN COUP DE SEAU',1.8,'#8fdcec');SO.et='haut';SO.t=0;await attends(.7)}
+  if(!i)salit('eau','on',4.5);ecrit('UN COUP DE SEAU',1.8,'#8fdcec');SO.et='haut';SO.t=0;await attends(.7)}
 
 // danser sous le tir : la jauge du public monte tant que l'objet approche
 function danseMaj(rd,dt){const im=doigt?.danse||touches.danse,on=E.mode=='esquive'&&im&&!E.tuto&&!J.esq&&!J.wob&&!J.chute&&!(J.glisse>0);
