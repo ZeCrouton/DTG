@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:
 .win{display:flex;gap:4px}.win i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--ink)}.win i.on{background:var(--ink)}
 #pub{position:absolute;left:16px;top:calc(100% + 12px);display:flex;align-items:center;gap:8px;font-size:16px;background:var(--paper);padding:4px 12px 4px 8px}#pub i{width:74px;height:7px;background:linear-gradient(90deg,var(--ink) calc(var(--q)*100%),#1b122033 0);transform:skewX(-20deg)}#pub.plein i{background:var(--red);animation:pub .4s ease-out}@keyframes pub{0%{scale:1 1}40%{scale:1 2.4}}
 #creme{inset:0;opacity:0}#creme.on{animation:cre 2.3s ease-in both}@keyframes cre{0%{opacity:1;transform:scale(1.25)}5%{transform:none}55%{opacity:1;transform:translateY(5%)}100%{opacity:0;transform:translateY(34%)}}#creme svg{width:100%;height:100%}
-#eau,#creme,#jus{position:fixed;pointer-events:none}#jus{inset:0;opacity:0;background:radial-gradient(circle at 10% 18%,#e2412a 0 5%,transparent 5.5%),radial-gradient(circle at 24% 9%,#e2412a 0 3%,transparent 3.6%),radial-gradient(circle at 90% 30%,#e2412a 0 6.5%,transparent 7%),radial-gradient(circle at 80% 17%,#b0301f 0 3%,transparent 3.6%),radial-gradient(circle at 7% 68%,#b0301f 0 5.5%,transparent 6%),radial-gradient(circle at 93% 74%,#e2412a 0 5%,transparent 5.6%),radial-gradient(circle at 18% 86%,#e2412a 0 4%,transparent 4.6%),radial-gradient(circle at 70% 90%,#e2412a 0 4.5%,transparent 5%)}#jus.on{animation:jus 1.5s ease-in both}@keyframes jus{0%,55%{opacity:.92}100%{opacity:0;transform:translateY(8%)}}#creme.reste{opacity:1;animation:reste 7s ease-in both}@keyframes reste{0%{transform:scale(1.3)}3%,20%{transform:none}100%{transform:translateY(26%)}}
+#eau,#creme,#jus{position:fixed;pointer-events:none}#jus{inset:0;opacity:0;background:radial-gradient(circle at 10% 18%,#e2412a 0 5%,transparent 5.5%),radial-gradient(circle at 24% 9%,#e2412a 0 3%,transparent 3.6%),radial-gradient(circle at 90% 30%,#e2412a 0 6.5%,transparent 7%),radial-gradient(circle at 80% 17%,#b0301f 0 3%,transparent 3.6%),radial-gradient(circle at 7% 68%,#b0301f 0 5.5%,transparent 6%),radial-gradient(circle at 93% 74%,#e2412a 0 5%,transparent 5.6%),radial-gradient(circle at 18% 86%,#e2412a 0 4%,transparent 4.6%),radial-gradient(circle at 70% 90%,#e2412a 0 4.5%,transparent 5%)}#jus.on{animation:jus 1.5s ease-in both}@keyframes jus{0%,55%{opacity:.92}100%{opacity:0;transform:translateY(8%)}}#creme.tient{opacity:1;animation:tient .35s ease-out both}@keyframes tient{from{transform:scale(1.3)}}#ailes{inset:0;overflow:hidden}#ailes svg{position:absolute;top:24%;width:58%;height:46%}#ailes svg:first-child{left:-12%;transform-origin:0 60%;animation:aile .34s ease-in-out infinite alternate}#ailes svg:last-child{right:-12%;transform-origin:100% 60%;animation:aile2 .34s ease-in-out infinite alternate}@keyframes aile{from{transform:rotate(-42deg) scaleX(.72)}to{transform:rotate(16deg)}}@keyframes aile2{from{transform:rotate(42deg) scaleX(.72)}to{transform:rotate(-16deg)}}#creme.reste{opacity:1;animation:reste 7s ease-in both}@keyframes reste{0%{transform:scale(1.3)}3%,20%{transform:none}100%{transform:translateY(26%)}}
 #melon svg{width:100%;height:100%}#melon{inset:-4%;animation:mel .9s ease-in-out infinite alternate}@keyframes mel{from{transform:rotate(-1.2deg) translateY(-4px)}to{transform:rotate(1.2deg) translateY(4px)}}
 #eau{inset:0;opacity:0;background:radial-gradient(circle at 22% 30%,#fffc 0 7px,#8fdcec99 8px 26px,transparent 27px),radial-gradient(circle at 70% 24%,#fffc 0 5px,#8fdcec99 6px 20px,transparent 21px),radial-gradient(circle at 46% 44%,#fffc 0 8px,#8fdcec99 9px 34px,transparent 35px),radial-gradient(circle at 82% 52%,#fffc 0 7px,#8fdcec99 8px 28px,transparent 29px),radial-gradient(circle at 14% 62%,#fffc 0 6px,#8fdcec99 7px 24px,transparent 25px),radial-gradient(circle at 60% 70%,#fffc 0 6px,#8fdcec99 7px 22px,transparent 23px),linear-gradient(#35b3cf88,#35b3cf44)}#eau.on{animation:eau 4.5s ease-in both}@keyframes eau{0%,45%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12%)}}
 #pub.danse{transform:scale(1.55)}#pub{transform-origin:0 50%;transition:transform .12s}
@@ -75,6 +75,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:
 <div id="jus" class="over"></div>
 <div id="coeur" class="over"></div>
 <div id="melon" class="over" hidden><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path fill="#e8503c" fill-rule="evenodd" d="M-20-20H120V220H-20ZM28 54C10 55 2 78 3 104 4 130 16 144 31 142 48 140 58 122 57 98 56 72 45 53 28 54ZM82 62C70 62 64 80 64 100 64 122 71 136 82 135 93 134 98 116 97 97 96 76 92 62 82 62Z"/><g fill="none" stroke="#1b1220" stroke-width="1.4"><path d="M28 54C10 55 2 78 3 104 4 130 16 144 31 142 48 140 58 122 57 98 56 72 45 53 28 54ZM82 62C70 62 64 80 64 100 64 122 71 136 82 135 93 134 98 116 97 97 96 76 92 62 82 62Z"/></g><g fill="#1b1220"><path id="pep" d="M12 40q3 3 2 7-4-2-2-7zM34 32q3 3 2 7-4-2-2-7zM58 38q3 3 2 7-4-2-2-7zM84 34q3 3 2 7-4-2-2-7zM20 156q3 3 2 7-4-2-2-7zM46 150q3 3 2 7-4-2-2-7zM70 158q3 3 2 7-4-2-2-7zM90 150q3 3 2 7-4-2-2-7z"/></g></svg></div>
+<div id="ailes" class="over" hidden><svg viewBox="0 0 100 120" preserveAspectRatio="none"><path id="aile" fill="#e9e2d3" stroke="#1b1220" stroke-width="1.6" stroke-linejoin="round" d="M0 44C18 18 52 8 84 14 98 17 100 28 88 31 100 36 98 48 84 48 94 55 88 66 74 63 80 72 70 81 58 75 60 86 46 92 36 82 24 92 8 84 0 78Z"/><path fill="none" stroke="#1b1220" stroke-width="1.4" stroke-linecap="round" d="M88 31C70 32 56 32 44 36M84 48C68 48 56 47 44 50M74 63C62 60 52 59 40 62"/></svg><svg viewBox="0 0 100 120" preserveAspectRatio="none"><g transform="matrix(-1 0 0 1 100 0)"><use href="#aile"/><path fill="none" stroke="#1b1220" stroke-width="1.4" stroke-linecap="round" d="M88 31C70 32 56 32 44 36M84 48C68 48 56 47 44 50M74 63C62 60 52 59 40 62"/></g></svg></div>
 <div id="eau" class="over"></div>
 <div id="creme" class="over"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><g fill="#efe6d6" stroke="#0e0a12" stroke-width=".5"><path d="M8 62C2 48 18 36 30 42 36 28 56 32 57 46 70 44 76 60 66 68 72 82 56 92 47 84 46 100 40 118 37 100 34 88 22 92 20 80 8 82 4 70 8 62Z"/><path d="M66 104C64 94 78 90 84 97 96 95 99 108 91 113 92 124 88 138 85 122 74 124 66 114 66 104Z"/><path d="M14 122C12 114 24 111 28 118 36 118 36 128 29 130 28 138 24 144 23 132 15 132 13 127 14 122Z"/></g><g fill="#fff8ea"><path d="M18 58c2-8 12-12 18-8-8 2-12 6-18 8zM72 102c2-5 8-7 12-4-5 1-8 3-12 4z"/></g></svg></div>
 <div id="dire" class="over" role="log"></div>
@@ -153,7 +154,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:
 #bas{position:relative}#menu .son{position:absolute;right:22px;top:calc(30px + env(safe-area-inset-top))}
 /* téléphone couché : les cartes à droite, le menu à gauche, les personnages au milieu */
 @media (max-height:480px) and (orientation:landscape){#tray{margin-right:12px;max-width:min(330px,42vw)}#row button{height:86px}#row img{height:34px}#menu{margin-left:0;max-width:none}#menu h1{font-size:84px}#menu .res{font-size:60px}#choix,#lance,#code,#menu p{max-width:min(320px,40vw)}#code{font-size:20px}#code input{width:104px;height:40px;font-size:26px}#choix h2{font-size:32px}#choix span{font-size:16px}#go{font-size:28px;padding:14px 16px 16px}#duo{font-size:20px;padding:0 12px}}
-@media (prefers-reduced-motion:reduce){.pv i.der,#dir,#lines.on,#pub.plein i,#melon,#tiens b.on,#cad{animation:none}}
+@media (prefers-reduced-motion:reduce){.pv i.der,#dir,#lines.on,#pub.plein i,#melon,#ailes svg,#tiens b.on,#cad{animation:none}}
 </style>
 <style>
 #accueil{max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:6px}#accueil button{font:900 24px/1 var(--big);background:var(--paper);min-height:56px;padding:0 12px 2px}#accueil button:active{background:var(--ink);color:var(--paper)}
@@ -461,11 +462,11 @@ function pose(c,dt){const st=c.st,t={...REPOS,...st.repos},p=c.p,v=c.v;let k=13,
     if(e.t>(e.h?e.D+REBOND:VERROU)){if(e.h)tasse(c,2.5);c.esq=null}}
   c.saut=saut;if(c.fume>0){c.fume-=dt;if(!c.chute)c.root.visible=c.fume<=0}{const dv=c.chute?0:derive(c);if(dv)t.lean+=clamp(dv+(c.pousse||0),-.4,.4)-(c.pousse||0)}if(c==J&&c.pousse){t.lean+=c.pousse;c.pousse*=Math.exp(-dt*6);if(Math.abs(c.pousse)<.02)c.pousse=0}
   if(c==J&&E.mode=='esquive'&&c.cmd){let {x,y}=c.cmd;if(c.glisse>0){c.glisse-=dt;x=y=0}if(c.colle&&SE.n>2&&gt-SE.t<.45)x*=.5;const f=Math.max(Math.abs(x),y);c.fat=clamp((c.fat||0)+(f>.5&&!E.tuto?dt/(E.imp=='pluie'?.85:1.15):-dt*2));if(c.fat>=1){c.glisse=.4;c.wob=.45;c.fat=0;bruit.hop()}
-    if((!c.esq||c.esq.h&&c.esq.t>c.esq.D)&&f>.02){k=34;c.act=null;const w=Math.abs(x);if(w>.02)penche(Math.sign(x),w);for(const q in BAS_)t[q]=mix(t[q],BAS_[q],y);if(c.fat>.55)t.lean+=Math.sin(gt*55)*.05*c.fat}}
-  if(D.on&&D.att&&c==A&&c.cmd&&(!c.esq||c.esq.h&&c.esq.t>c.esq.D)){const{x,y}=c.cmd,w=Math.abs(x);if(w>.02||y>.02){k=34;c.act=null;if(w>.02)penche(Math.sign(x),w);for(const q in BAS_)t[q]=mix(t[q],BAS_[q],y)}}
+    if((!c.esq||c.esq.h&&c.esq.t>c.esq.D)&&f>.02){k=c.tard?7:34;c.act=null;const w=Math.abs(x);if(w>.02)penche(Math.sign(x),w);for(const q in BAS_)t[q]=mix(t[q],BAS_[q],y);if(c.fat>.55)t.lean+=Math.sin(gt*55)*.05*c.fat}}
+  if(D.on&&D.att&&c==A&&c.cmd&&(!c.esq||c.esq.h&&c.esq.t>c.esq.D)){const{x,y}=c.cmd,w=Math.abs(x);if(w>.02||y>.02){k=c.tard?7:34;c.act=null;if(w>.02)penche(Math.sign(x),w);for(const q in BAS_)t[q]=mix(t[q],BAS_[q],y)}}
   if((c==J||D.on)&&c.danse>0){const f=c.danse,b=gt*11;k=Math.max(k,22);c.act=null;const q={rx:-2.55+Math.sin(b)*.35,lx:-2.55-Math.sin(b)*.35,ry:0,ly:0,rz:-.42,lz:.42,re:-.75+Math.sin(b)*.4,le:-.75-Math.sin(b)*.4,hs:Math.sin(b)*.13,hr:Math.sin(b)*.2,crouch:.3+Math.abs(Math.sin(b))*.12,bend:-.04,twist:Math.sin(b*.5)*.22,tz:-Math.sin(b)*.16,pas:.02,ec:.07};for(const e in q)t[e]=mix(t[e],q[e],f)}
   if(c.vif>0){c.vif-=dt;k=36}
-  if(c.penche)t.lean+=Math.sin(gt*5)*.24;
+  if(c.penche||c.tard&&c==A)t.lean+=Math.sin(gt*5)*.24;
   if(c.wob>0){c.wob=Math.max(0,c.wob-dt*.95);const w=c.wob*c.wob;k=Math.max(k,24);t.lean+=Math.sin(gt*13)*.7*w;t.rx=mix(t.rx,-1.6+Math.sin(gt*20)*1.5,w);t.lx=mix(t.lx,-1.6-Math.sin(gt*20)*1.5,w);t.rz=mix(t.rz,-1.2,w);t.lz=mix(t.lz,1.2,w);t.re=mix(t.re,-.4,w);t.le=mix(t.le,-.4,w);t.lv+=Math.sin(gt*13)*w}
   // titube au bord du plot avant de tomber
   if(c.titube){const f=c.titube.t=Math.min(1,c.titube.t+dt/.8);k=26;const b_=c.coup=='haut'?-.75:c.coup=='bas'?.8:0;t.lean=Math.sin(gt*11)*.35*f+c.titube.d*(b_?.15:.5)*f*f;t.bend=Math.sin(gt*8)*.3+b_*f*f;t.hf=Math.sin(gt*8)*.07;t.rx=gt*17%6.28-3.14;t.lx=-t.rx;t.rz=-1.1;t.lz=1.1;t.re=t.le=-.15;t.lv=Math.sin(gt*11)*1.1;t.crouch=.1;p.rx=t.rx;p.lx=t.lx}
@@ -578,7 +579,7 @@ function volsMaj(dt){for(let i=vols.length;i--;){const o=vols[i],m=o.m;
     if(o.cib==J){if(!sauf(o.zone))o.exp=gt;else if(o.t>.9)o.ok=true}if(o.t>=1)o.r(o)}
   else if(o.et=='cadeau'){o.t+=dt/1.4;const k=Math.min(1,o.t);o.c.main.getWorldPosition(o.b);m.position.lerpVectors(o.a,o.b,k);m.position.y+=4.4*4*k*(1-k)*.6;m.rotation.z+=dt*5*(1-k);if(k>=1){m.removeFromParent();vols.splice(i,1);o.r()}}
   else if(o.et=='retour'){o.t2+=dt/.92;const k=Math.min(1,o.t2),V=VOIE[o.zone],q=o.cib==A?OS:1,b=Math.sin(Math.PI*k);v3.copy(m.position);m.position.set(mix(o.p0.x,V.x*q,k)+.95*b,mix(o.p0.y,V.y*q,k)+.35*b,o.cib.z0+o.d*1.5*b);if(dt>0)o.vit.copy(m.position).sub(v3).divideScalar(dt);OBJ[o.type].anim(m,dt,gt);if((o.puff-=dt)<0){o.puff=.03;grain(m.position.x,m.position.y,m.position.z,0,0,0,.3,.09,0xff6a4d)}
-    if(o.cib==J){if(!sauf(o.zone))o.exp=gt;else if(k>.9)o.ok=true}if(k>=1){o.vit.set(0,1.5,-o.d*13);o.r(o)}}
+    if(o.cib==J){if(!sauf(o.zone,1))o.exp=gt;else if(k>.9)o.ok=true}if(k>=1){o.vit.set(0,1.5,-o.d*13);o.r(o)}}
   else{if(o.et=='passe'){m.visible=true;m.position.addScaledVector(o.vit,dt);o.vit.y-=dt*5}else{o.vit.y-=dt*12;m.position.addScaledVector(o.vit,dt);m.rotation.x+=dt*9;m.rotation.z+=dt*7}
     OBJ[o.type].anim(m,dt*.5,gt);if(m.position.y<POOL){if(m.position.z<4&&m.position.z>-11.3)plouf(m.position.x,m.position.z);m.removeFromParent();vols.splice(i,1)}else if(m.position.z>9||m.position.z<-19){m.removeFromParent();vols.splice(i,1)}}}}
 
@@ -695,9 +696,11 @@ const maj=()=>{['hp','ho'].forEach((id,i)=>[...$(id).children].forEach((e,j)=>e.
 let icones={};
 // ce que chaque objet a de spécial, écrit sur sa carte ; à garder d'accord avec les règles de tourJoueur et touche
 const ATOUT={poele:'Rapide',quille:'Rapide',pasteque:'Lente',tarte:'Aveugle',boomerang:'Revient',boule:'Très rapide',poule:'Tourne en vol',frigo:'Gros dégâts'};
-// les prix gagnés gardent le truc de leur ancien propriétaire ; en solo seulement, à deux ils restent ordinaires
+// les prix gagnés gardent le truc de leur ancien propriétaire, en solo comme à deux
+// si l'autre téléphone a encore l'ancienne version, on joue avec les anciennes règles : les deux doivent compter pareil
+const regles4=()=>!D.on||D.v4;
 const PRIX={bombe:'Collante',pompe:'Gonfle',fiole:'Grosse tête',canne:'À la corde',chapeau:'Disparaît',carton:'Déséquilibre',theiere:'Brûlante',quille:'Double',trophee:'Public ravi'};
-function cartes(neuf=-1){document.querySelectorAll('.obj').forEach((b,i)=>{const t=E.stock[i];const n=t=='bombe'?1:OBJ[t].deg,a=t=='frigo'?'Cadeau !':(!D.on||NOUV.includes(t))&&PRIX[t]||ATOUT[t]||'Classique';b.innerHTML=`<span class="deg">${n?'−'+'<i></i>'.repeat(n):''}</span><img alt="" src="${icones[t]}">${OBJ[t].nom}<small>${a}</small>`;b.setAttribute('aria-label',`${OBJ[t].nom}, enlève ${n} vie${n>1?'s':''}, ${a.toLowerCase()}`);b.className='obj'+(i==E.sel?' sel':'')+(i==neuf?' neuf':'');b.setAttribute('aria-pressed',i==E.sel)})}
+function cartes(neuf=-1){document.querySelectorAll('.obj').forEach((b,i)=>{const t=E.stock[i];const n=t=='bombe'?regles4()?2:1:OBJ[t].deg,a=t=='frigo'?'Cadeau !':(regles4()||NOUV.includes(t))&&PRIX[t]||ATOUT[t]||'Classique';b.innerHTML=`<span class="deg">${n?'−'+'<i></i>'.repeat(n):''}</span><img alt="" src="${icones[t]}">${OBJ[t].nom}<small>${a}</small>`;b.setAttribute('aria-label',`${OBJ[t].nom}, enlève ${n} vie${n>1?'s':''}, ${a.toLowerCase()}`);b.className='obj'+(i==E.sel?' sel':'')+(i==neuf?' neuf':'');b.setAttribute('aria-pressed',i==E.sel)})}
 /* ---------- coups, séquelles et public ---------- */
 const PANO={};let panT=0;
 function ecrit(t,d=0,c='#efe6d6'){const x=pan.material.map,g=x.image.getContext('2d');g.fillStyle='#0e0a12';g.fillRect(0,0,1024,180);g.fillStyle=c;g.font='900 150px "Big Shoulders Display",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,512,98,970);x.needsUpdate=true;panT=d}
@@ -737,11 +740,12 @@ function touche(o,i){const c=i?A:J,ty=o.type,p=o.m.position;(E.coup||=[])[i]=ty;
   etoile.position.copy(p);etoile.position.z+=i?.7:.5;etoile.k=(i?1.45:1.15)*(ty=='frigo'?1.35:1);etoile.rot=rnd(6);etoile.t=0;etoile.visible=true;
   secoue=(i?.55:.8)*(ty=='frigo'?1.35:1);hype=1.2;const arret=ty=='frigo'?.28:['boule','pasteque','quille','trophee'].includes(ty)?.2:.15;poing=calme?-8:-15;cible_.copy(p);temps(.02,arret);setTimeout(()=>temps(ko?.13:.4,ko?.75:.18),arret*1000+5);if(ko)vue=i?'zoom':'moi';
   c.wob=1;encaissement(c,o.zone);tasse(c,3.5,o.zone=='gauche'?1.3:o.zone=='droite'?-1.3:pick([-1,1])*.8);c.p.lean+=o.zone=='gauche'?.45:o.zone=='droite'?-.45:0;c.garde=null;c.esq=null;c.cible={};c.coup=o.zone;if(ty!='bombe')marque(c,ty);if(i)colle(c,ty);else{colle(c,ty);danseBilan(1)}
-  if(ty=='tarte'){if(i)A.aveugle=Math.max(2,A.aveugle||0);else if(!J.colle)salit('creme','on',2.3)}
-  if(i&&!D.on&&!ko){if(ty=='carton'){A.penche=1;tasse(A,3,pick([-1.5,1.5]))}if(ty=='theiere')A.brule=1}
+  if(ty=='tarte'){if(i)A.aveugle=Math.max(2,A.aveugle||0);else if(!J.colle)salit('creme',D.on&&D.v4?'tient':'on',D.on&&D.v4?6:2.3)}
+  // carton : solo, le tir suivant passe mieux ; à deux, la prochaine esquive part en retard
+  if((i||D.on)&&regles4()&&!ko){if(ty=='carton'){c[D.on?'tard':'penche']=1;tasse(c,3,pick([-1.5,1.5]))}if(ty=='theiere')c.brule=1}
   eclate(ty,p);if(ty=='pasteque'&&!i)salit('jus','over on',1.5);if(['poele','boule','frigo','quille','trophee'].includes(ty))sonne(c);if(deg&&o.zone=='haut'&&Math.random()<.35)dents(c);crie(i?'lui':'toi');
-  if(i){public_(ty=='trophee'&&!D.on?.4:.13);if(ty=='trophee')confettis(OZ+2,25);ecrit(ko?'PLOUF':pick({poele:['EN PLEINE POIRE','APPLAUDISSEZ'],pasteque:['5 FRUITS PAR JOUR','APPLAUDISSEZ'],poule:['UNE POULE','PAUVRE BÊTE'],tarte:['DESSERT OFFERT','APPLAUDISSEZ'],boomerang:['BIEN VU','APPLAUDISSEZ'],theiere:['UN NUAGE DE LAIT ?','SERVICE EN PORCELAINE'],carton:['LIVRAISON EFFECTUÉE','COLIS REÇU'],quille:['STRIKE','APPLAUDISSEZ'],chapeau:['CHAPEAU','APPLAUDISSEZ'],trophee:['PREMIER PRIX','APPLAUDISSEZ'],boule:['CARREAU','APPLAUDISSEZ'],bombe:['ELLE EST À TOI'],pompe:['GONFLÉ À BLOC'],fiole:['QUELLE TÊTE'],canne:['ÇA MORD'],frigo:['C\'ÉTAIT UN FRIGO']}[ty]),1.6)}
-  else ecrit(ty=='bombe'&&!deg?'ELLE EST SUR TOI':ty=='canne'?'ACCROCHÉ':!deg?'ÇA COMPTE PAS':ko?'PLOUF':pick(['OUILLE','NE RIEZ PAS','ÇA PIQUE','PAGE DE PUB ?']),1.6);
+  if(i){public_(ty=='trophee'&&regles4()?.4:.13);if(ty=='trophee')confettis(OZ+2,25);ecrit(ko?'PLOUF':pick({poele:['EN PLEINE POIRE','APPLAUDISSEZ'],pasteque:['5 FRUITS PAR JOUR','APPLAUDISSEZ'],poule:['UNE POULE','PAUVRE BÊTE'],tarte:['DESSERT OFFERT','APPLAUDISSEZ'],boomerang:['BIEN VU','APPLAUDISSEZ'],theiere:['UN NUAGE DE LAIT ?','SERVICE EN PORCELAINE'],carton:['LIVRAISON EFFECTUÉE','COLIS REÇU'],quille:['STRIKE','APPLAUDISSEZ'],chapeau:['CHAPEAU','APPLAUDISSEZ'],trophee:['PREMIER PRIX','APPLAUDISSEZ'],boule:['CARREAU','APPLAUDISSEZ'],bombe:['ELLE EST À TOI'],pompe:['GONFLÉ À BLOC'],fiole:['QUELLE TÊTE'],canne:['ÇA MORD'],frigo:['C\'ÉTAIT UN FRIGO']}[ty]),1.6)}
+  else ecrit(ty=='bombe'&&!deg?'ELLE EST SUR TOI':ty=='canne'?'ACCROCHÉ':!deg?'ÇA COMPTE PAS':ko?'PLOUF':c.tard&&ty=='carton'?'JAMBES EN CARTON':c.brule&&ty=='theiere'?'DOIGTS BRÛLÉS':pick(['OUILLE','NE RIEZ PAS','ÇA PIQUE','PAGE DE PUB ?']),1.6);
   o.et='rebond';o.vit.set(rnd(-2,2),5.5,i?2.5:-2.5);navigator.vibrate?.(i?25:VIBRE[ty]||70)}
 // le boomerang repasse, de l'autre côté
 function revient(o){return new Promise(r=>{o.et='retour';o.ok=false;o.exp=gt;o.t2=0;o.d=o.cib==J?1:-1;o.p0=o.m.position.clone();o.zone=CONTRE[o.zone];o.r=r;ecrit('IL REVIENT',1.1,'#ff6a4d')})}
@@ -771,12 +775,12 @@ function effet(o,i){const ty=o.type,f=E.fx;
   if(f||!E.pv[i])return;
   if(ty=='bombe'){poseFx('bombe',i,3);annonce('Bombe collée',i?`Sur ${nomA()}. Elle saute dans deux tours.`:'Sur toi. Touche l\'autre pour la refiler !',2.6,icones.bombe)}
   else if(ty=='pompe'){poseFx('pompe',i,1);annonce('Ça gonfle','Au troisième coup, envol ! Toucher l\'autre dégonfle.',2.6,icones.pompe)}
-  else if(ty=='fiole'){poseFx('tete',i,3);annonce('Grosse tête',i?`${nomA()} : plus facile à toucher, mais son coup de tête renvoie.`:'Plus facile à toucher. Tape l\'écran sur un tir haut : tu renvoies tout !',2.8,icones.fiole)}
+  else if(ty=='fiole'){poseFx('tete',i,3);annonce('Grosse tête',regles4()?i?`Se baisser ne sauve plus ${nomA()}. Vise haut, mais gare au renvoi !`:'Se baisser ne suffit plus. Tir haut : tape l\'écran juste avant l\'impact, tu le renvoies !':i?`${nomA()} : plus facile à toucher, mais son coup de tête renvoie.`:'Plus facile à toucher. Tape l\'écran sur un tir haut : tu renvoies tout !',regles4()?3.4:2.8,icones.fiole)}
   else if(ty=='canne')E.corde=i}
 // à la fin de chaque tour
 async function finTour(){const f=E.fx;if(!f||f.type=='pompe'||!E.pv[0]||!E.pv[1])return;if(--f.n>0)return;const i=f.sur,c=f.c;finFx();if(f.type!='bombe')return;
-  const q=c.tete.getWorldPosition(new T.Vector3());E.pv[i]--;(E.coup||=[])[i]='bombe';maj();bruit.frigo();secoue=.6;pop('BOUM',q.clone().add(new T.Vector3(0,.8,0)));eclate('frigo',q);marque(c,'bombe');c.wob=1;sonne(c);ecrit('BOUM',1.8,'#ff6a4d');dire(`Vies : toi ${E.pv[0]}, ${nomA()} ${E.pv[1]}`);await attends(.9)}
-// la canne : deux secondes pour taper plus vite que l'autre ; le perdant finit penché au bord
+  const q=c.tete.getWorldPosition(new T.Vector3());E.pv[i]=Math.max(0,E.pv[i]-(regles4()?2:1));(E.coup||=[])[i]='bombe';maj();bruit.frigo();secoue=.6;pop('BOUM',q.clone().add(new T.Vector3(0,.8,0)));eclate('frigo',q);marque(c,'bombe');c.wob=1;sonne(c);ecrit('BOUM',1.8,'#ff6a4d');dire(`Vies : toi ${E.pv[0]}, ${nomA()} ${E.pv[1]}`);await attends(.9)}
+// la canne : deux secondes pour taper plus vite que l'autre ; le perdant y laisse une vie
 const CO={n:0};
 // la canne et le fil : la canne part des mains du pêcheur, le fil va de son bout au maillot de l'autre
 const FIL=(()=>{const g=G(S),tige=(r0,r1,c)=>{const m=new T.Mesh(new T.CylinderGeometry(r1,r0,1,8),BM(c));m.frustumCulled=false;g.add(m);return m},
@@ -800,7 +804,7 @@ async function corde(i){if(!E.pv[0]||!E.pv[1])return;const avant=E.mode,e=$('tie
   // le fil casse : des bouts retombent, le perdant reste en équilibre au bord
   for(let k=0;k<=14;k++){tv.lerpVectors(FIL.a,FIL.b,k/14);grain(tv.x,tv.y,tv.z,rnd(-.8,.8),rnd(.5,2.2),rnd(-.6,.6),rnd(.5,.9),rnd(.05,.09),k%5?0x1b1220:0xe2412a,9,1)}CO.fin();
   const mot=moi==lui?'Le fil casse !':moi>lui?'Tu tires plus fort !':'Tu décolles !';ecrit(mot.slice(0,-2).toUpperCase(),1.6,'#ffcf5c');message(mot);
-  if(moi!=lui){const q=moi>lui?1:0;await arrache(q?A:J,q?J:A)}else await attends(.7);
+  if(moi!=lui){const q=moi>lui?1:0;if(regles4()){E.pv[q]=Math.max(0,E.pv[q]-1);(E.coup||=[])[q]='canne';maj();dire(`Vies : toi ${E.pv[0]}, ${nomA()} ${E.pv[1]}`)}await arrache(q?A:J,q?J:A);if(!$('hud').hidden)pression()}else await attends(.7);
   message('');J.root.position.z=J.z0;A.root.position.z=A.z0;if(avant)change(avant)}
 // le choc : le perdant est arraché de ses appuis vers l'autre, retombe au bord et se rattrape de justesse
 async function arrache(c,autre){const sens=Math.sign(autre.z0-c.z0),v0=vue,t1=gt;let pose=0;
@@ -1044,7 +1048,7 @@ const conseil=t=>{const e=$('conseil');if(e.textContent!=t){e.textContent=t;if(t
 const geste=k=>{$('gE').style.display=k=='effet'?'':'none';$('gR').style.display=k=='rico'?'':'none';$('geste').hidden=!k};
 function neuf_(){J.bosses=0;E.tenu=[0,0];E.vexe=0;E.dmax=0;E.vuE={effet:0,rico:0};J.nc=rnd(2,4)|0;A.nc=rnd(2,4)|0;A.tenue=[...A.beret.children.length?['couvre']:[],'chaussure','chaussure',...['marcel','aldo','solange'].includes(AD.id)?['dentier']:[]];(A.chausse||[]).forEach(g=>g.removeFromParent());A.chausse=[];
   E.balVu=0}
-const finManche=()=>{for(const c of[J,A]){c.hisse=0;c.root.rotation.x=0}E.astuce='';$('cad').hidden=true;annonceN++;decolle(J);decolle(A);seau.visible=false;A.trempe=0;$('eau').className='';E.nM=E.nJ=0;E.vexe=0;E.balle=0;E.imp=null;E.nuit=0;A.penche=J.penche=A.brule=0;finFx();E.corde=E.vole=null;CO.maj=null;CO.fin?.();$('tiens').classList.remove('corde')};
+const finManche=()=>{for(const c of[J,A]){c.hisse=0;c.root.rotation.x=0}E.astuce='';$('cad').hidden=true;annonceN++;decolle(J);decolle(A);seau.visible=false;A.trempe=0;$('eau').className='';E.nM=E.nJ=0;E.vexe=0;E.balle=0;E.imp=null;E.nuit=0;A.penche=J.penche=A.tard=J.tard=A.brule=J.brule=0;$('creme').className='';D.deux=null;finFx();E.corde=E.vole=null;CO.maj=null;CO.fin?.();$('tiens').classList.remove('corde')};
 
 // vexé, l'adversaire lance ce qu'il porte
 function retire(){let t=A.tenue.shift();if(t=='couvre'){if(!A.beret.visible)return retire();A.beret.visible=false}
@@ -1058,9 +1062,9 @@ const COLLE={
  pasteque(c){const g=G(c.tete,0,.17,.01),m=OBJ.pasteque.mk();m.rotation.z=Math.PI/2;m.scale.set(.74,.86,.86);g.add(m);if(c==A)for(const s of[-1,1])M(g,sph,INK,s*.115,.03,.3,{s:[.062,.085,.05],out:0,flat:1});return g},
  tarte(c){const g=G(c.tete,0,.17,.12);M(g,loft([[-.02,.27,.27],[.04,.25,.25],[.1,.16,.16],[.15,.05,.05]],1,18),0xefe6d6,0,0,0,{r:[Math.PI/2,0,0]});M(g,loft([[-.05,.29,.29],[-.02,.3,.3]],1,18),0xb98a4a,0,0,0,{r:[Math.PI/2,0,0]});M(g,sph,0xe2412a,0,0,.19,{s:[.055,.055,.055]});return g}};
 function colle(c,type){if(c.colle||E.tuto||!E.pv[c==J?0:1])return;if(--c.nc>0||!COLLE[type])return;c.nc=rnd(4,7)|0;
-  c.colle={type,vu:0,t:.8,g:COLLE[type](c)};if(c==J){if(type=='pasteque')$('melon').hidden=false;if(type=='tarte'){const e=$('creme');e.style.filter='';e.className='reste'}}else A.aveugle=3;
+  c.colle={type,vu:0,t:.8,g:COLLE[type](c)};if(c==J){if(type=='pasteque')$('melon').hidden=false;if(type=='poule'&&regles4())$('ailes').hidden=false;if(type=='tarte'){const e=$('creme');e.style.filter='';e.className='reste'}}else A.aveugle=3;
   attends(.55).then(()=>{ecrit('ÇA RESTE COLLÉ',1.8,'#ffcf5c');if(c==J&&!D.on&&c.colle)conseil(SECOUE);if(c==A)dit(pick(type=='poule'?['Descends de là !','Elle me couve !']:['Qui a éteint ?','J\'y vois plus rien !']),1.6)})}
-function decolle(c){const k=c.colle;if(!k)return;c.colle=null;const p=k.g.getWorldPosition(new T.Vector3());k.g.removeFromParent();if(c==J){$('melon').hidden=true;$('creme').className=''}else A.aveugle=0;if(c.chute)return;
+function decolle(c){const k=c.colle;if(!k)return;c.colle=null;const p=k.g.getWorldPosition(new T.Vector3());k.g.removeFromParent();if(c==J){$('melon').hidden=$('ailes').hidden=true;$('creme').className=''}else A.aveugle=0;if(c.chute)return;
   const m=OBJ[k.type].mk();S.add(m);m.position.copy(p);vols.push({m,type:k.type,et:'passe',vit:new T.Vector3(rnd(2,3.4)*pick([-1,1]),k.type=='poule'?4.6:2.6,c==J?-1:1)});bruit[k.type]()}
 const usure=c=>{if(c.colle&&c.colle.vu++)decolle(c)};
 
@@ -1082,7 +1086,8 @@ const eclateur=(ty,p)=>{for(let q=0;q<5;q++)grain(p.x+rnd(-.3,.3),p.y+rnd(-.1,.4
 const BOSSE=['poele','boule','trophee'],GARDES=['pasteque','theiere','carton','chapeau'],FRONT={tarte:'DE LA CRÈME AU FRONT',poule:'POULE EN TRIBUNE',pasteque:'CASQUE OFFERT',theiere:'SOUS LE COUVERCLE',carton:'COLIS OUVERT',quille:'CHANDELLE',chapeau:'TOUT EN CLASSE',trophee:'PREMIER PRIX',bombe:'RETOUR À L\'ENVOYEUR',pompe:'ÇA RESTE PLAT',fiole:'SANTÉ',canne:'PÊCHE RATÉE'};
 // appuyer pendant le vol, ou juste avant le départ, suffit ; taper en boucle ne marche pas : chaque appui de trop relance le blocage
 const peutTete=()=>E.mode=='esquive'&&(!D.on||grosse(0))&&!E.tuto&&!J.esq&&!J.chute;
-function prend(o){if(J.bosses>2&&!grosse(0)){ecrit('PLUS DE TÊTE',1.2,'#ff6a4d');return null}o.tete=1;joue_(J,[[0,{hx:-.6,bend:-.4,crouch:.4,rx:.5,lx:.5,rz:-.9,lz:.9,re:-.3,le:-.3}],[1.6]]);bruit.hop();return o}
+// tête géante : il faut taper dans les derniers instants du vol
+function prend(o){if(grosse(0)&&regles4()&&(1-o.t)*o.dur>.4){J.tapeVide=gt+.35;ecrit('TROP TÔT',.7,'#ff6a4d');return null}if(J.bosses>2&&!grosse(0)){ecrit('PLUS DE TÊTE',1.2,'#ff6a4d');return null}o.tete=1;joue_(J,[[0,{hx:-.6,bend:-.4,crouch:.4,rx:.5,lx:.5,rz:-.9,lz:.9,re:-.3,le:-.3}],[1.6]]);bruit.hop();return o}
 function tete(){if(!peutTete())return null;const o=vols.find(o=>o.cib==J&&o.et=='vol'&&o.zone=='haut'&&!o.tete),trop=gt<(J.tapeVide||0);
   if(!o||trop){J.tapeT=trop?-9:gt;J.tapeVide=gt+.35;return null} // un appui seul, un peu tôt, est gardé pour le départ
   return prend(o)}
@@ -1177,17 +1182,18 @@ function gagsMaj(rd,dt){for(const c of[J,A]){const g=c.tournis;if(!g?.visible)co
   const q=GAGS[GAG.k],m=GAG.m[GAG.k];GAG.t+=dt;m.visible=GAG.t<q.dur;if(m.visible)q.maj(m,GAG.t,GAG.t/q.dur);else{GAG.der=GAG.k;GAG.k='';GAG.dans=rnd(6,13)}}
 
 /* ---------- tour de l'adversaire ---------- */
-const sauf=z=>{const p=J.p,g=(grosse(0)?.09:0)+(J.penche?.07:0);return z=='haut'?p.crouch>.6+g&&J.saut<.9:z=='bas'?J.saut>.3:J.saut>1.35||(z=='gauche'?p.lean>.48+g:p.lean<-.48-g)};
+// tête géante : sous un tir haut, se baisser ne suffit plus (sauf au retour du boomerang, qu'on ne peut pas renvoyer)
+const sauf=(z,retour)=>{const p=J.p,g=(grosse(0)?.09:0)+(J.penche?.07:0);return z=='haut'?p.crouch>.6+g&&J.saut<.9&&(retour||!grosse(0)||!regles4()):z=='bas'?J.saut>.3:J.saut>1.35||(z=='gauche'?p.lean>.48+g:p.lean<-.48-g)};
 // suit un objet lancé sur toi jusqu'au bout ; renvoie 1 si tu l'as pris
-async function encaisse(vol,type){let o=await vol;J.penche=0;if(E.leçon)fleche();
+async function encaisse(vol,type){let o=await vol;J.penche=J.tard=0;if(E.leçon)fleche();
   if(o.bloque){await seauCogne(type,0);return 0}
   if(!E.pv[0]){o.et='passe';return 0}
-  if(!o.ok&&o.tete&&immobile()&&grosse(0)&&type!='boomerang'){coupDeBoule(o);if(vue=='boule'){await attends(.8);deFace()}if(D.on)envoie({t:'res',ok:1,tete:1});await renvoiTete(type);await apresCoup();return 0}
+  if(!o.ok&&o.tete&&immobile()&&grosse(0)&&type!='boomerang'){D.deux?.stop();D.der=null;coupDeBoule(o);if(vue=='boule'){await attends(.8);deFace()}if(D.on)envoie({t:'res',ok:1,tete:1});await renvoiTete(type);await apresCoup();return 0}
   if(!o.ok&&o.tete&&immobile()){if(type=='frigo'){E.pv[0]=Math.min(E.pv[0],OBJ.frigo.deg);attends(.05).then(()=>pop('Pas le frigo',v3.set(0,1.2,0),'jus'))}else{coupDeBoule(o);if(type!='boomerang'){if(vue=='boule'){await attends(.8);deFace()}return 0}o.ok=true;await attends(.05)}}
   if(o.ok&&type=='boomerang'){son('file2');o=await revient(o);if(!E.pv[0]){o.et='passe';return 0}}
   if(AD.lourd&&!D.on){secoue=Math.max(secoue,.34);J.pousse=pick([-1,1])*.34;son('carton',{r:.7,g:.8})}
-  if(!o.ok){touche(o,0);if(D.on)envoie({t:'res',ok:0,col:J.colle&&!J.colle.vu?1:0});if(E.leçon){E.pv[0]=5;maj()}await apresCoup();return 1}
-  if(D.on)envoie({t:'res',ok:1});o.et='passe';son('file1',{r:.9});secoue=Math.max(secoue,.16);danseBilan(0);
+  if(!o.ok){D.der=null;D.deux?.stop();touche(o,0);if(D.on)envoie({t:'res',ok:0,col:J.colle&&!J.colle.vu?1:0});if(E.leçon){E.pv[0]=5;maj()}await apresCoup();return 1}
+  if(D.on){D.der='ok';envoie({t:'res',ok:1})}o.et='passe';son('file1',{r:.9});secoue=Math.max(secoue,.16);danseBilan(0);
   if(E.leçon){if(!--E.tuto)try{localStorage.plouf2=1,localStorage.ploufForce??=0}catch{}}
   else if(gt-o.exp<.17){E.charge=true;temps(.2,.3);lignes();pop('De justesse',v3.set(0,2.5,0),'jus');bruit.ok();bruit.public(.3);hype=.8;public_(.22);ecrit(pick(['À UN CHEVEU','QUEL RÉFLEXE','AU POIL']),1.4);navigator.vibrate?.(12)}
   else{bruit.public(.1,.5);public_(.05);crie('esquive')}
@@ -1202,7 +1208,7 @@ async function tourMarcel(){change('esquive');if(E.astuce){conseil(E.astuce);E.a
   else if(!E.tuto&&!VU.has('tete')&&E.nM>1&&(E.ct=(E.ct||0)+1)<4)conseil('Tir haut ? Tape l\'écran pendant qu\'il arrive : coup de tête !');
   const noir=AD.nuit&&!E.tuto&&(E.tours++%2==1);if(noir){E.nuit=1;ecrit('ÉCLIPSE',1.6);son('gong',{r:.7,g:.6});await attends(.45)}
   if(brule){A.brule=0;ecrit('UN TIR DE MOINS',1.6,'#ffcf5c');dit('Aïe, mes doigts !',1.4)}
-  for(let n=0;n<(A.colle?1:nb-brule)&&E.pv[0];n++){
+  for(let n=0;n<(A.colle?1:nb-brule)&&E.pv[0]&&E.pv[1];n++){
     const facile=E.tuto>0||(E.suite<3&&niv==1&&E.force<1),don=!facile&&!AD.double&&niv>1&&!E.don&&E.pv[1]<3&&!E.vole,prem=AD.double&&n%2==0&&!E.tuto,vx=E.vexe&&!don&&!E.tuto&&!(AD.double&&n%2)&&A.tenue.length>0,type=E.tuto?'poele':don?'frigo':vx?retire():pick(AD.pool(niv).filter(q=>!prem||q!='boomerang'));if(don){E.don=1;await cadeau(A)}else enMain(A,type);if(vx){E.vexe=0;fumee();ecrit(AD.f?'ELLE CRAQUE':'IL CRAQUE',1.6,'#ff6a4d');await attends(.35)}
     let z=E.tuto==2?'gauche':E.tuto==1?'bas':don?pick(['haut','bas']):pick(ZONES.filter(q=>!prem||q!='bas')),depart=type=='poule'?pick(ZONES.filter(q=>q!=z)):z;if(SUP==2&&!facile&&!don&&J.perche>0&&Math.random()<.45){z='haut';depart=type=='poule'?pick(['bas','gauche','droite']):z}J.perche=Math.max(0,(J.perche||0)-1);const spec=!facile&&!don&&!vx&&!AD.double&&!['poule','boule','boomerang'].includes(type)&&!noir&&(niv>1||E.nM>2)&&Math.random()<.13+.03*d;if(spec){if(Math.random()<.5){z='haut';depart='bas'}else{z=pick(['gauche','droite']);depart=CONTRE[z]}}const feinte=!facile&&!don&&!vx&&!spec&&Math.random()<AD.feinte*Math.min(.6,.22+.07*d),second=AD.double&&n%2==1;
     if(second){deFace();A.cible=arme(A,depart);await attends(.3*hate)}
@@ -1215,7 +1221,7 @@ async function tourMarcel(){change('esquive');if(E.astuce){conseil(E.astuce);E.a
     jette(A,depart);await attends(.1);
     // l'objet escamoté réapparaît toujours sur sa vraie trajectoire, assez tôt pour réagir ; la boule, trop rapide, reste visible
     const cache=AD.cache&&!E.tuto&&!spec&&!vx&&type!='boule'&&!E.nuit,lu=.66-.02*E.force,du=Math.max(duree(type,d,spec?1.24:facile?1.12:AD.double?1.1:1),cache?lu+.32:type=='poule'?.95:0);
-    deFace();const vol=lance(A,J,z,depart,du,false),v=vols[vols.length-1];if(z=='haut'&&peutTete()&&gt-J.tapeT<.6){J.tapeT=-9;if(prend(v)&&doigt)doigt.o=v}if(spec&&z=='haut')v.rico=1;
+    deFace();const vol=lance(A,J,z,depart,du,false),v=vols[vols.length-1];if(z=='haut'&&peutTete()&&!grosse(0)&&gt-J.tapeT<.6){J.tapeT=-9;if(prend(v)&&doigt)doigt.o=v}if(spec&&z=='haut')v.rico=1;
     if(cache)v.cache=1-lu/du;else if(type=='poule')v.tour=Math.min(.52,1-(lu-.04)/du); // la poule tourne assez tôt pour qu'on la suive
     if(E.tuto){E.leçon=CONTRE[z];v.stop=.6}
     attends(.2).then(()=>{if(!A.wob)A.cible={}});
@@ -1253,9 +1259,9 @@ function viser(z){if(E.mode!='vise'||z==E.aim)return;const n_=performance.now();
 function lacher(){if(E.mode!='vise'||!E.aim)return;const r=E.vise;E.lu++;E.vise=null;E.mode='';$('vis').hidden=true;$('tray').classList.remove('on');r(E.aim)}
 const aide=(t,v)=>{$('aide').hidden=!t;$('aide').textContent=t;$('aide').className=v?'vite':''};
 // la quille part par deux : la seconde vise l'endroit où il se réfugie ; si la première touche, elles s'entrechoquent et la seconde tombe à l'eau
-function quille2(z,dur){const q={fin:gt+.3+dur};let v,non;
-  q.stop=()=>{non=1;if(v){v.et='rebond';v.vit.set(rnd(-2,2),3,2);bruit.quille()}};
-  q.vol=(async()=>{enMain(J,'quille');J.cible=arme(J,z);await attends(.2);jette(J,z);await attends(.1);if(non){videMain(J);return}const w=lance(J,A,z,z,dur);v=vols[vols.length-1];attends(.2).then(()=>{if(!J.wob)J.cible={}});return w})();return q}
+function quille2(z,dur,c=J,cib=A){const q={fin:gt+.3+dur};let v,non;
+  q.stop=()=>{non=1;if(v){v.et='rebond';v.vit.set(rnd(-2,2),3,c==J?2:-2);bruit.quille()}};
+  q.vol=(async()=>{enMain(c,'quille');c.cible=arme(c,z);await attends(.2);jette(c,z);await attends(.1);if(non){videMain(c);return}const w=lance(c,cib,z,z,dur);v=vols[vols.length-1];attends(.2).then(()=>{if(!c.wob)c.cible={}});return w})();return q}
 async function tourJoueur(){let coups=0;E.nJ++;if(!D.on&&E.bal==E.nJ){E.bal=0;E.balVu=1;E.balFin=E.nJ+1;seauVa();await attends(.6)}
   for(let n=0;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand,D_=1.1*vite(),sv=Math.random()<.45;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');const w=chute_(J,A,h.type,h.z,D_);attends(sv?D_-.24:D_*.7).then(()=>{A.esq=null;esquive(A,sv?CONTRE[h.z]:h.z,sv?0:1)});const o=await w;if(sv||o.bloque){o.et='passe';await attends(.22)}else{touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
     E.aim=E.orig=null;E.dep=null;E.mefie=0;A.garde=null;A.cible={};if(E.pub>=1){E.pub=0;$('pub').className='';$('pub').style.setProperty('--q',0);await cadeau(J);E.stock[E.sel]='frigo'}cartes(n?E.sel:-1);enMain(J,E.stock[E.sel]);
@@ -1265,7 +1271,7 @@ async function tourJoueur(){let coups=0;E.nJ++;if(!D.on&&E.bal==E.nJ){E.bal=0;E.
     jette(J,z);await attends(.075);poing=5;const bancal=instable(A);
     // chacun a sa zone faible
     const d=dur_(),b0=AD.esq[z],faible=b0<.35,bon=g==z?(faible?.6:.94):sp&&!g?.1+.04*d+.24*E.vuE[kd]:g?Math.min(.35,.1+.045*d):Math.min(faible?b0+.2:.7,b0+.035*d);
-    const p=bon+({pasteque:.14,poule:-.14,boule:-.2,frigo:-.1,chapeau:-.2}[type]||0)-(A.aveugle?.28:0)+(!g&&E.dernier==z?.25:0)-(tk=='mou'?-.25:ch?.28:{fronde:.18,smash:.28}[tk]||0)-(bancal||A.penche?.25:0)-(grosse(1)?.2:0),sauve=!trempe&&Math.random()<clamp(p,.04,.94),meme=E.dernier==z;E.dernier=z;A.penche=0;for(const q in E.vuE)E.vuE[q]=sp&&q==kd?Math.min(3,E.vuE[q]+1):Math.max(0,E.vuE[q]-.5);if(sp&&(rico||kd=='effet'))appris(kd);if(A.aveugle)A.aveugle--;if(g&&g!=z)public_(.07);
+    const p=bon+({pasteque:.14,poule:-.14,boule:-.2,frigo:-.1,chapeau:-.2}[type]||0)-(A.aveugle?.28:0)+(!g&&E.dernier==z?.25:0)-(tk=='mou'?-.25:ch?.28:{fronde:.18,smash:.28}[tk]||0)-(bancal||A.penche?.25:0)-(grosse(1)?.2:0),sauve=!trempe&&Math.random()<clamp(p,.04,.94)&&!(grosse(1)&&z=='haut'&&!['boomerang','quille'].includes(type)),meme=E.dernier==z;E.dernier=z;A.penche=0;for(const q in E.vuE)E.vuE[q]=sp&&q==kd?Math.min(3,E.vuE[q]+1):Math.max(0,E.vuE[q]-.5);if(sp&&(rico||kd=='effet'))appris(kd);if(A.aveugle)A.aveugle--;if(g&&g!=z)public_(.07);
     const boule=grosse(1)&&z=='haut'&&!trempe&&!['boomerang','quille'].includes(type)&&Math.random()<.5,attrape=boule||AD.renvoi&&sauve&&!['boomerang','frigo','quille','theiere'].includes(type)&&Math.random()<(g==z?.85:meme?.7:.3);
     if(tk=='chandelle'){jette(J,'haut');E.chand={type,z,nj:E.nJ,o:ombre(A,z)};E.stock[E.sel]=reserve(E.sel);await envol(J);ecrit('CHANDELLE',1.4,'#ffcf5c');A.garde=null;A.cible={};await attends(.25);continue}
     if(tk)ecrit(TK[tk].toUpperCase(),.9,'#ffcf5c');const dur=OBJ[type].dur*Math.min(ch?.52:.78,{fronde:.64,smash:.56}[tk]||1)*(tk=='mou'?1.3:1)*(sp?1.18:1)*vite(),vol=lance(J,A,z,dep,dur,ch);if(rico)vols[vols.length-1].rico=1;if(type=='chapeau')vols[vols.length-1].cache=.62;attends(.2).then(()=>{if(!J.wob)J.cible={}});
@@ -1300,7 +1306,9 @@ async function match(hist){vedette(0);const duo=D.on;E.coup=[];$('duels').hidden
 // chacun voit l'autre en face : la gauche de l'un est la droite de l'autre. C'est celui qui esquive qui dit si le tir touche.
 const MIROIR={haut:'haut',bas:'bas',gauche:'droite',droite:'gauche'},ici=()=>performance.now(),ENFILE=new Set(['main','vise','cadeau','tir','res','fin','corde']);
 const envoie=m=>{try{if(D.conn?.open)D.conn.send(m)}catch{}};
-const dureeDuo=(type,ch,sp,tk)=>OBJ[type].dur*Math.min(ch?.72:1,{fronde:.82,smash:.72}[tk]||1)*(tk=='mou'?1.3:1)*(sp?1.18:1)*vite();
+const dureeDuo=(type,ch,sp,tk)=>Math.max(OBJ[type].dur*Math.min(ch?.72:1,{fronde:.82,smash:.72}[tk]||1)*(tk=='mou'?1.3:1)*(sp?1.18:1)*vite(),type=='chapeau'&&D.v4?.8:0);
+// le chapeau disparaît, puis reparaît une demi-seconde avant l'impact
+const escamote=(type,dur)=>{if(type=='chapeau'&&D.v4)vols[vols.length-1].cache=1-.5/dur};
 const recois=()=>new Promise(ok=>{if(D.file.length)ok(D.file.shift());else D.attente=ok});
 const tire=()=>String(crypto.getRandomValues(new Uint16Array(1))[0]%1e4).padStart(4,'0');
 const chargePeer=()=>window.Peer?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.integrity='sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)});
@@ -1331,7 +1339,7 @@ function voirDuels(){const el=(n,t)=>{const e=document.createElement(n);e.textCo
   $('duels').hidden=false;$('ferme').focus()}
 $('bDuels').onclick=voirDuels;$('ferme').onclick=()=>{$('duels').hidden=true};
 
-function branche(c){D.conn=c;const relie=()=>{if(D.conn!=c||D.on)return;D.on=true;D.fini=D.charge=false;PA.moi=PA.lui=false;D.file=[];D.attente=null;D.moi=D.lui=false;D.imps=[];D.rtt=80;D.vu=ici();envoie({t:'moi',p:D.perso,n:NOM,id:ID,v:3});envoieTete();majTetes();clearInterval(D.pouls);D.pouls=setInterval(()=>{if(!document.hidden)envoie({t:'p',h:ici()});if(!fige&&ici()-D.vu>12000)coupe()},1000);$('titre').innerHTML='DTG';duoMenu();$('sous').textContent='Connecté. Le duel va commencer.'};
+function branche(c){D.conn=c;const relie=()=>{if(D.conn!=c||D.on)return;D.on=true;D.fini=D.charge=false;PA.moi=PA.lui=false;D.file=[];D.attente=null;D.moi=D.lui=false;D.imps=[];D.rtt=80;D.vu=ici();envoie({t:'moi',p:D.perso,n:NOM,id:ID,v:4});envoieTete();majTetes();clearInterval(D.pouls);D.pouls=setInterval(()=>{if(!document.hidden)envoie({t:'p',h:ici()});if(!fige&&ici()-D.vu>12000)coupe()},1000);$('titre').innerHTML='DTG';duoMenu();$('sous').textContent='Connecté. Le duel va commencer.'};
   c.on('open',relie);c.on('data',m=>{if(D.conn==c)recu(m)});c.on('close',()=>{if(D.conn==c)coupe()});if(c.open)relie()}
 // tout ce qui vient de l'autre téléphone est vérifié avant de servir
 function recu(m){if(!D.on||!m||typeof m!='object')return;D.vu=ici();const n=(v,a,b)=>clamp(Number.isFinite(+v)?+v:0,a,b);
@@ -1339,7 +1347,7 @@ function recu(m){if(!D.on||!m||typeof m!='object')return;D.vu=ici();const n=(v,a
   else if(m.t=='q')D.rtt=mix(D.rtt,n(ici()-m.h,0,1000),.3);
   else if(m.t=='pause'){PA.lui=!!m.v;gele()}
   else if(m.t=='tete')recuTete(m);
-  else if(m.t=='moi')D.nom=nomPropre(m.n),D.id=/^[a-z0-9]{4,12}$/.test(m.id)?m.id:'',D.v=m.v>=2,D.v3=m.v>=3,faceA(n(m.p,0,ADVS.length-1)|0);
+  else if(m.t=='moi')D.nom=nomPropre(m.n),D.id=/^[a-z0-9]{4,12}$/.test(m.id)?m.id:'',D.v=m.v>=2,D.v3=m.v>=3,D.v4=m.v>=4,faceA(n(m.p,0,ADVS.length-1)|0);
   else if(m.t=='pret'){if(!D.hote)D.imps=Array.isArray(m.i)?m.i.filter(k=>IMPS.includes(k)).slice(0,3):[];D.lui=true;if(typeof m.p=='number')D.adv=n(m.p,0,ADVS.length-1)|0;if(E.mode=='menu'&&!D.moi)$('sous').textContent='L\'autre veut sa revanche.';depart()}
   else if(m.t=='corps'){A.cmd={x:-n(m.x,-1,1),y:n(m.y,0,1)};if(m.d&&!A.dz&&D.att)ecrit('ÇA TE NARGUE',1.3,'#ffcf5c');A.dz=!!m.d;if(m.g&&D.att)A.wob=.45}
   else if(m.t=='saut'){if(D.att){A.esq=null;esquive(A,'haut')}}
@@ -1348,13 +1356,15 @@ async function faceA(i){D.adv=i;const c=D.conn;try{await sculpture(ADVS[i].id)}c
 const pret=()=>{if(D.hote)D.imps=tireImps();D.file=[];envoie({t:'pret',p:D.perso,i:D.hote?D.imps:undefined})};
 async function depart(){if(!D.on||!D.moi||!D.lui||E.mode!='menu'||D.charge)return;const c=D.conn;D.charge=true;try{await Promise.all([sculpture(ADVS[D.adv].id),sculpture(ADVS[D.perso].id)])}catch{D.charge=false;coupe();return}D.charge=false;if(D.conn!=c||!D.on||E.mode!='menu')return;D.moi=D.lui=D.fini=false;soigne();incarne(D.perso);adversaire(D.adv);E.mode='';match()}
 function coupe(){if(!D.on)return;const t='L\'autre joueur est parti.';$('hud').hidden?quitte(t):abandonne(t)}
-function quitte(texte=''){clearInterval(D.pouls);D.essai=(D.essai||0)+1;const c=D.conn,p=D.peer;D.conn=D.peer=null;D.on=D.att=D.moi=D.lui=D.fini=D.charge=false;D.etape=D.nom=D.id='';D.v=D.v3=false;incarne(-1);try{c?.close();p?.destroy()}catch{}if(A)A.dz=A.danse=0;videTetes();adversaire(iA);fiche();$('sous').textContent=texte}
+function quitte(texte=''){clearInterval(D.pouls);D.essai=(D.essai||0)+1;const c=D.conn,p=D.peer;D.conn=D.peer=null;D.on=D.att=D.moi=D.lui=D.fini=D.charge=false;D.etape=D.nom=D.id='';D.v=D.v3=D.v4=false;incarne(-1);try{c?.close();p?.destroy()}catch{}if(A)A.dz=A.danse=0;videTetes();adversaire(iA);fiche();$('sous').textContent=texte}
 // les règles propres au solo (seau, colère, tutoriel) restent de côté
 function reglesDuo(){D.tuto=E.tuto;E.tuto=0;E.bal=0;A.tenue=[];A.nc=99;A.cmd=null;A.dz=false;A.danse=0;D.att=false}
 // l'autre a renvoyé l'objet de sa tête géante
 async function retourTete(type){deFace();enMain(A,type);A.cible=arme(A,'haut');const w=await lance(A,J,'haut','haut',.55,true);A.cible={};ecrit('TÊTE GÉANTE',1.6,'#ff6a4d');touche(w,0);await apresCoup()}
+const resultat=async()=>{for(;;){const m=await recois();if(m.t=='res')return m}};
 async function tourAttaque(){D.att=true;A.cmd=null;A.dz=false;let coups=0;E.nJ++;
-  for(let n=0;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');envoie({t:'tir',o:h.type,z:h.z,dep:h.z,tk:'ciel'});const vol=chute_(J,A,h.type,h.z,1.1*vite()+Math.min(.5,D.rtt/1000));const rep=(async()=>{for(;;){const m=await recois();if(m.t=='res')return m}})(),[o,x]=await Promise.all([vol,rep]);if(x.ok){o.et='passe';await attends(.22);if(x.tete&&grosse(1))await retourTete(h.type)}else{coups++;A.nc=x.col?1:99;touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
+  const brule=J.brule?1:0;J.brule=0;if(brule){ecrit('UN TIR DE MOINS',1.6,'#ff6a4d');conseil('Tu t\'es brûlé les doigts : un seul tir')}
+  for(let n=brule;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');envoie({t:'tir',o:h.type,z:h.z,dep:h.z,tk:'ciel'});const vol=chute_(J,A,h.type,h.z,1.1*vite()+Math.min(.5,D.rtt/1000));const[o,x]=await Promise.all([vol,resultat()]);A.penche=A.tard=0;if(x.ok){o.et='passe';await attends(.22);if(x.tete&&grosse(1))await retourTete(h.type)}else{coups++;A.nc=x.col?1:99;touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
     E.aim=E.orig=null;E.dep=null;A.garde=null;A.cible={};if(E.pub>=1){E.pub=0;$('pub').className='';$('pub').style.setProperty('--q',0);envoie({t:'cadeau'});await cadeau(J);E.stock[E.sel]='frigo'}
     cartes(n?E.sel:-1);enMain(J,E.stock[E.sel]);envoie({t:'main',o:E.stock[E.sel]});
     aide(E.charge?'Lancer rapide':E.lances<3?'Maintiens, vise, relâche':E.lances<9&&D.v3?TRUC[E.lances%3]:'',E.charge);$('vis').hidden=false;$('tray').classList.add('on');E.delai=6;E.fin=gt+E.delai;change('vise');
@@ -1363,12 +1373,14 @@ async function tourAttaque(){D.att=true;A.cmd=null;A.dz=false;let coups=0;E.nJ++
     envoie({t:'tir',o:type,z,dep,ch:ch?1:0,sp:sp?1:0,tk});jette(J,z);await attends(.075);poing=5;
     if(tk=='chandelle'){E.chand={type,z,nj:E.nJ,o:ombre(A,z)};E.stock[E.sel]=reserve(E.sel);await envol(J);ecrit('CHANDELLE',1.4,'#ffcf5c');await attends(.25);continue}if(tk)ecrit(TK[tk].toUpperCase(),.9,'#ffcf5c');
     // le vol dure un aller-retour de plus ici : la réponse arrive quand l'objet arrive
-    const vol=lance(J,A,z,dep,dureeDuo(type,ch,sp,tk)+Math.min(.5,D.rtt/1000),ch);if(rico)vols[vols.length-1].rico=1;attends(.2).then(()=>{if(!J.wob)J.cible={}});
-    const rep=(async()=>{for(;;){const m=await recois();if(m.t=='res')return m}})(),[o,r]=await Promise.all([vol,rep]);E.stock[E.sel]=reserve(E.sel);
+    const dur=dureeDuo(type,ch,sp,tk)+Math.min(.5,D.rtt/1000),vol=lance(J,A,z,dep,dur,ch);if(rico)vols[vols.length-1].rico=1;escamote(type,dur);attends(.2).then(()=>{if(!J.wob)J.cible={}});conseil('');
+    const deux=type=='quille'&&D.v4?quille2(CONTRE[z],dur):null;let[o,r]=await Promise.all([vol,resultat()]);A.penche=A.tard=0;
+    // la première quille évitée : tout se joue sur la seconde
+    if(deux){if(r.ok&&!r.tete){o.et='passe';[o,r]=await Promise.all([deux.vol,resultat()])}else deux.stop()}E.stock[E.sel]=reserve(E.sel);
     if(r.ok){o.et='passe';bruit.public(.1,.5);crie('rate');await attends(.22);if(r.tete&&grosse(1))await retourTete(type)}
     else{coups++;A.nc=r.col?1:99;touche(o,1);await apresCoup();if(sp&&E.pv[1]){ecrit(rico?'RICOCHET':z=='bas'?'EN PIQUÉ':'QUEL EFFET',1.6,'#ffcf5c');public_(.08)}await attends(.42)}}
-  envoie({t:'fin'});if(E.pv[1])usure(A);E.mode='';D.att=false;A.cmd=null;A.dz=false;if(coups>1&&E.pv[1])joue_(J,J.st.nargue);await attends(.15)}
-async function tourDefense(){D.att=false;change('esquive');E.nM++;E.dmax=0;D.dit='';let touches=0;if(!VU.has('danse')&&E.nM>1&&!J.colle)conseil('Pour danser, tape deux fois et garde le doigt appuyé');
+  conseil('');envoie({t:'fin'});if(E.pv[1])usure(A);E.mode='';D.att=false;A.cmd=null;A.dz=false;if(coups>1&&E.pv[1])joue_(J,J.st.nargue);await attends(.15)}
+async function tourDefense(){D.att=false;change('esquive');E.nM++;E.dmax=0;D.dit='';let touches=0;if(A.brule){A.brule=0;ecrit('UN TIR DE MOINS',1.6,'#ffcf5c')}if(!VU.has('danse')&&E.nM>1&&!J.colle)conseil('Pour danser, tape deux fois et garde le doigt appuyé');
   for(;;){const m=await recois(),ok=Object.hasOwn(OBJ,m.o)&&m.o!='boomerang';
     if(m.t=='fin')break;
     if(m.t=='main'&&ok)enMain(A,m.o);
@@ -1379,7 +1391,8 @@ async function tourDefense(){D.att=false;change('esquive');E.nM++;E.dmax=0;D.dit
       if(!A.obj||A.type!=m.o)enMain(A,m.o);
       if(tk=='chandelle'){jette(A,'haut');oteOmbre(D.ombre);D.ombre={o:ombre(J,z)};await envol(A);ecrit('CHANDELLE : '+COTE[z],2,'#ffcf5c');continue}
       if(tk)ecrit(TK[tk].toUpperCase(),.9,'#ffcf5c');jette(A,z);await attends(.075);
-      const vol=lance(A,J,z,dep,dureeDuo(m.o,m.ch,sp,tk),!!m.ch);if(sp&&z=='haut')vols[vols.length-1].rico=1;attends(.2).then(()=>{if(!A.wob)A.cible={}});touches+=await encaisse(vol,m.o)}}
+      const dur=dureeDuo(m.o,m.ch,sp,tk),vol=lance(A,J,z,dep,dur,!!m.ch);if(sp&&z=='haut')vols[vols.length-1].rico=1;escamote(m.o,dur);attends(.2).then(()=>{if(!A.wob)A.cible={}});
+      const deux=D.deux=m.o=='quille'&&D.v4?quille2(CONTRE[z],dur,A,J):null;D.der=null;touches+=await encaisse(vol,m.o);D.deux=null;if(deux&&D.der)touches+=await encaisse(deux.vol,m.o)}}
   conseil('');videMain(A);if(E.pv[0])usure(J);E.mode='';A.cible={};if(touches&&E.pv[0])joue_(A,A.st.nargue);await attends(.15)}
 // l'autre te voit bouger : on envoie ta position dès qu'elle change
 function duoMaj(rd){if(!D.on)return;A.danse=clamp((A.danse||0)+(D.att&&A.dz?rd*8:-rd*12));if(E.mode!='esquive'||(D.pause=(D.pause||0)-rd)>0)return;D.pause=.05;
@@ -1406,7 +1419,7 @@ const DEG={haut:0,droite:90,bas:180,gauche:270},VEC={haut:[0,-1],droite:[1,0],ba
 function fleche(d){const e=$('dir');e.hidden=!d;if(d){e.style.setProperty('--r',DEG[d]+'deg');e.style.setProperty('--dx',VEC[d][0]*26+'px');e.style.setProperty('--dy',VEC[d][1]*26+'px')}}
 let doigt=null,trace=[];const rayon=()=>clamp(Math.min(W,H)*.16,44,80),touches={};
 function change(m){E.mode=m;if(m=='vise'){E.vise0=performance.now();E.toss=0;E.g=gesteNeuf()}if(doigt&&!(m=='esquive'&&performance.now()-doigt.t<260)){doigt.x0=doigt.x;doigt.y0=doigt.y;trace=[]}J.cmd={x:0,y:0};clavier()}
-function sauter(){if(E.mode=='esquive'&&!(J.glisse>0)&&esquive(J,'haut')){J.perche=2;if(D.on)envoie({t:'saut'})}}
+function sauter(tard){if(J.tard&&!tard){attends(.1).then(()=>sauter(1));return}if(E.mode=='esquive'&&!(J.glisse>0)&&esquive(J,'haut')){J.perche=2;if(D.on)envoie({t:'saut'})}}
 const etend=(B,[a,b])=>{B[0]=Math.min(B[0],a);B[1]=Math.max(B[1],a);B[2]=Math.min(B[2],b);B[3]=Math.max(B[3],b);return B};
 function bouge(){if(!doigt)return;const x=doigt.x-doigt.x0,y=doigt.y-doigt.y0,r=rayon();
   // le doigt glisse : c'est une esquive, pas un coup de boule
@@ -1539,7 +1552,7 @@ aldo:{avant:[['a','Mesdames et messieurs, voici la grande finale ! Face au 07, u
  poli:['Si vous perdez, vous quittez l\'émission. C\'est la page 7.','Mais je ne perds jamais, voyons. Les trophées sont déjà gravés.'],provoc:['Profitez-en bien, c\'est votre dernière émission.','Ma dernière ? Coupez ce micro ! Comment ça, il n\'y a pas de micro ?'],
  gagne:[['a','Coupez ! Pourquoi ça tourne encore ? Coupez, je vous dis !'],['solange','La page 7 est très claire, Aldo. Vous avez joué, vous avez perdu, vous quittez l\'émission.','public'],['mina','Du coup, la place est libre ? Je peux commencer lundi !','public'],['dede','Je le ramène chez lui, j\'ai de la place dans le camion.','public'],['marcel','Attendez, regardez le panneau ! C\'est le 112 ! C\'est mon numéro !','jeu',()=>{ecrit('112',9,'#ffcf5c');bruit.gong();ola()}],['marcel','J\'ai gagné le jambon ! Chérie, coupe le melon !','public',()=>{hype=1.6;bruit.public(.5,2)}],['fin','Le 07 remporte la saison ! C\'est la première fois qu\'un candidat bat les dix champions.','toi',()=>{joue_(J,J.st.victoire);bruit.fanfare();confettis(0,80);hype=1.6}]],
  perd:['On l\'applaudit bien fort ! Moi aussi, vous pouvez m\'applaudir.','L\'émission reste à moi, et vous, vous repartez avec une serviette.','On repassera votre chute dimanche, au ralenti, avec de la musique.'],court:'Il a perdu, il quitte l\'émission'}};
-const PRIXDIT={theiere:'Si tu touches, l\'adversaire se brûle les doigts et a un tir de moins.',carton:'Si tu touches, l\'adversaire perd l\'équilibre et ton tir suivant est plus facile.',quille:'Tu en lances deux. La seconde part du côté où l\'adversaire esquive.',chapeau:'Il disparaît en vol et réapparaît juste avant de toucher.',trophee:'Si tu touches, la jauge du public monte trois fois plus vite.',bombe:'Elle colle à l\'adversaire et saute dans deux tours. S\'il te touche, il te la rend.',pompe:'Chaque coup le gonfle. Au troisième, il s\'envole. S\'il te touche, il dégonfle.',fiole:'Sa tête triple : plus facile à toucher, mais son coup de tête renvoie tout.',canne:'Si le crochet prend, tapez vite. Celui qui lâche finit penché au bord.'};
+const PRIXDIT={theiere:'Si tu touches, l\'adversaire se brûle les doigts et a un tir de moins.',carton:'Si tu touches, l\'adversaire perd l\'équilibre et esquive moins bien ton tir suivant.',quille:'Tu en lances deux. La seconde part du côté où l\'adversaire esquive.',chapeau:'Il disparaît en vol et réapparaît juste avant de toucher.',trophee:'Si tu touches, la jauge du public monte trois fois plus vite.',bombe:'Elle colle à l\'adversaire et saute dans deux tours : deux vies. S\'il te touche, il te la rend.',pompe:'Chaque coup le gonfle. Au troisième, il s\'envole. S\'il te touche, il dégonfle.',fiole:'Sa tête triple : se baisser ne le sauve plus sous un tir haut, mais son coup de tête renvoie tout.',canne:'Si le crochet prend, tapez vite. Celui qui lâche perd une vie.'};
 const garde_=(k,v)=>{try{localStorage[k]=v}catch{}},deja_=k=>{try{return localStorage[k]!==undefined}catch{return false}};
 // les victoires d'avant le mode histoire comptent, sauf la finale, qui reste à jouer
 const HI={page:'accueil',on:0,pro:0,perdu:0,r:null,frappe:0,faits:new Set(deja_('ploufHist')?lu_('ploufHist'):[...battus].filter(k=>k!='aldo'))};
