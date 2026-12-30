@@ -1,0 +1,21 @@
+Sons de DTG
+Tous les enregistrements sont dans le domaine public (licence CC0) : usage libre et gratuit, sans crédit obligatoire. Merci à eux quand même.
+
+Instruments et percussions : VSCO 2 Community Edition, Versilian Studios  https://github.com/sgossner/VSCO-2-CE
+Chocs, objets, casserole : Kenney  https://kenney.nl
+Sifflet à coulisse et souffles : Ben Burnes  https://abstractionmusic.com
+Eau, canard, applaudissements, murmure : sélection CC0 de Freesound et OpenGameArt, via le paquet npm game-sound-effects
+Poules, rires, verre, applaudissements (Freesound, extraits CC0) :
+  http://www.freesound.org/people/sagetyrtle/sounds/36164/  (sagetyrtle)
+  http://www.freesound.org/people/sagetyrtle/sounds/73123/  (sagetyrtle)
+  http://www.freesound.org/people/morningfrost/sounds/118487/  (morningfrost)
+  http://www.freesound.org/people/snakebarney/sounds/138114/  (snakebarney)
+  http://www.freesound.org/people/felix.blume/sounds/187549/  (felix.blume)
+  http://www.freesound.org/people/felix.blume/sounds/187549/  (felix.blume)
+  http://www.freesound.org/people/C_Rogers/sounds/203371/  (C_Rogers)
+  http://www.freesound.org/people/dlovere/sounds/167571/  (dlovere)
+  http://www.freesound.org/people/eksaa/sounds/232495/  (eksaa)
+  http://www.freesound.org/people/scottemoil/sounds/263775/  (scottemoil)
+
+Le fichier sons-1.mp3 est fabriqué par les scripts du dossier atelier/sons.
+Les musiques sont des compositions propres au jeu.
