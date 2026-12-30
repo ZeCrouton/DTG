@@ -2,7 +2,7 @@
 // Fichiers du jeu : réseau d'abord (toujours la dernière version), copie locale si pas de réseau ou trop lent.
 // Bibliothèques et polices : leur adresse ne change jamais de contenu, la copie locale suffit.
 const CACHE = 'dtg', LIBS = 'dtg-libs';
-const PERSOS = ['joueur', 'marcel', 'solange', 'dede', 'mina', 'zoltan', 'aldo'].map((n) => 'persos/' + n + '.json');
+const PERSOS = ['joueur', 'marcel', 'solange', 'dede', 'mina', 'zoltan', 'aldo', 'colette', 'nadia', 'pipette', 'josette'].map((n) => 'persos/' + n + '.json');
 const ICONES = ['manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-180.png'];
 const DEHORS = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
   'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Big+Shoulders+Display:wght@800;900&display=swap'];
