@@ -323,7 +323,7 @@ function appuisMaj(dt){const e0=ENTREE;if(ENTREE<9){ENTREE+=dt;montre();if(e0<.7
     if(SUP==1){q.v+=(-15*q.r-1.1*q.v+2.6*(c.chute?0:c.p.lean))*dt;q.r=clamp(q.r+q.v*dt,-.6,.6);q.w+=(-60*q.y-4*q.w)*dt;q.y+=q.w*dt;a+=-q.r+Math.sin(gt*1.5+i*2)*.03;yb+=q.y*s+Math.sin(gt*1.9+i)*.03;yc=yb}
     if(SUP==2){const air=clamp(c.saut*5+(haut>0||c.chute?1:0));q.w+=(-220*(q.y+.09*(1-air))-8*q.w)*dt;q.y=clamp(q.y+q.w*dt,-.55,.3);for(const m of p.toile)m.scale.y=-q.y||.001;yc=yb+q.y*.93*s*(1-air);p.o.position.y=q.y*.93+.015}
     p.g.rotation.z=a;p.g.position.y=yb+sort;if(ENTREE<.4&&AVANT!=SUP)APPUIS[i][AVANT].g.position.y=-ENTREE*9;
-    if(!c.chute){c.root.rotation.z=a*c.face;c.root.position.y=yc+haut+(c.leve||0);if(haut)c.wob=Math.max(c.wob||0,.6)}
+    if(!c.chute){c.root.rotation.z=a*c.face;c.root.position.y=yc+haut+(c.hisse||0);if(haut)c.wob=Math.max(c.wob||0,.6)}
     if(mal&&Math.random()<.12)grain(rnd(-.4,.4),-.35,c.z0+.5,rnd(-.6,.6),rnd(.3,1),rnd(0,.8),rnd(.2,.45),rnd(.03,.07),pick(SUP==1?[0xffffff,0xfff1b0]:[0xffe0a8,0xff8a5c]),5)})}
 var pan=new T.Mesh(new T.PlaneGeometry(5.4,.95),new T.MeshBasicMaterial({map:tex(1024,180,()=>{})}));pan.position.set(-.25,5.1,-15.35);S.add(pan);
 // éclipse d'Aldo : un voile derrière lui et la couronne du soleil caché
@@ -489,12 +489,17 @@ function pose(c,dt){const st=c.st,t={...REPOS,...st.repos},p=c.p,v=c.v;let k=13,
   // la cape traîne derrière le mouvement
   if(st==STYLES.zoltan){const q=c.cv||={x:0,z:0,vx:0,vz:0},gx=-p.bend*.85+.05+Math.sin(gt*1.7)*.03-saut*.5-(v.hf||0)*.1,gz=p.lean*f*.9-(v.twist||0)*.05+Math.sin(gt*1.1)*.03;for(const[e,g]of[['x',gx],['z',gz]]){q['v'+e]+=((g-q[e])*60-q['v'+e]*5)*Math.min(dt,.03);q[e]+=q['v'+e]*Math.min(dt,.03)}c.cape.rotation.set(clamp(q.x,-1.1,.12),0,clamp(q.z,-.9,.9))}
   // le corps s'écrase puis s'étire : un ressort sur la hauteur, pieds au sol
-  c.base??=c.root.scale.x;{const e0=c.elan&&Object.keys(c.cible).length?-.055:saut>.05?.05:0,d_=Math.min(dt,.03);c.ev=(c.ev||0)+((e0-(c.et||0))*420-(c.ev||0)*13)*d_;c.et=clamp((c.et||0)+c.ev*d_,-.24,.24);if(!calme)c.root.scale.set(c.base*(1-c.et*.55),c.base*(1+c.et),c.base*(1-c.et*.55))}
+  c.base??=c.root.scale.x;{const e0=c.elan&&Object.keys(c.cible).length?-.055:saut>.05?.05:0,d_=Math.min(dt,.03);c.ev=(c.ev||0)+((e0-(c.et||0))*420-(c.ev||0)*13)*d_;c.et=clamp((c.et||0)+c.ev*d_,-.24,.24);const e=calme?0:c.et,g=c.gonfle||0,l=c.base*(1-e*.55)*(1+.45*g);c.root.scale.set(l,c.base*(1+e)*(1+.08*g),l);if(g)c.tete.scale.set(1.12/(1+.32*g),1.12/(1+.08*g),1.12/(1+.32*g))} // le corps fait ballon, la tête reste petite
+  if(c.gros>1)suit(c);
   if(c.chute)chute(c,dt);
   const pl=APPUIS[c==J?0:1][SUP];pl.o.scale.setScalar(Math.max(.3,1-saut*.45));pl.o.visible=!c.chute}
 /* trois façons de tomber, selon le coup : en arrière en moulinant, à plat ventre, ou accroché au bord du plot */
 function chute(c,dt){const f=c.chute,r=c.root,p=c.p,F=c.face,y0=F<0?Math.PI:0,s=c.base;f.t+=dt;const t=f.t,fini=()=>{if(f.ok)return;f.ok=1;r.visible=false;f.r()},eau=()=>{if(f.eau)return;f.eau=1;plouf(r.position.x,r.position.z,1)};
-  if(f.k=='bord'){const k=sm(0,.26,t),h=-2.12*s,lache=sm(.78,.92,t);r.position.set(f.d*.92*s*k,h*k*k+.5*Math.sin(Math.PI*k)-Math.max(0,t-1.02)**2*22,c.z0);r.rotation.set(0,y0-f.d*F*Math.PI/2*k,Math.sin(gt*9)*.07*k);
+  if(f.k=='ballon'){if(f.ok)return;const u=clamp(t/2.6),m=sm(0,.25,u),x=Math.sin(t*7.5)*1.5*m*f.d,z=c.z0+Math.sin(t*5.3)*1.6*m,y=u<.7?4*Math.sin(Math.PI/2*u/.7)+Math.sin(t*11)*.5*m:mix(4,POOL-.6,((u-.7)/.3)**2);
+    c.gonfle=mix(3,-.5,u);r.position.set(x,y,z);r.rotation.set(t*9*m,y0+t*13,Math.sin(t*15)*.6);p.rx=Math.sin(t*19)*2;p.lx=-p.rx;p.rz=-1.3;p.lz=1.3;
+    if(u<.85){grain(x+rnd(-.1,.1),y+rnd(.2,.8),z,rnd(-1,1),rnd(-1,.5),rnd(-.6,.6),rnd(.3,.6),rnd(.1,.2),0xffffff,2);if((f.pet-=dt)<0){f.pet=.22;vent(rnd(500,1400),rnd(200,700),.2,.35)}}
+    if(u>=1){eau();bruit.claque();fini()}}
+  else if(f.k=='bord'){const k=sm(0,.26,t),h=-2.12*s,lache=sm(.78,.92,t);r.position.set(f.d*.92*s*k,h*k*k+.5*Math.sin(Math.PI*k)-Math.max(0,t-1.02)**2*22,c.z0);r.rotation.set(0,y0-f.d*F*Math.PI/2*k,Math.sin(gt*9)*.07*k);
     p.rx=-3.05+Math.sin(gt*23)*.05;p.rz=-.12;p.re=-.12;p.lx=mix(-3.05,-1.1+Math.sin(gt*26)*.9,lache);p.lz=mix(.12,.9,lache);p.le=-.12;p.hx=-.35;p.bend=0;p.lean=0;
     if(t>.3&&!f.eau&&Math.random()<.5)grain(r.position.x+rnd(-.3,.3),POOL+.05,c.z0+rnd(-.2,.3),rnd(-.9,.9),rnd(1.2,2.8),rnd(0,.8),rnd(.3,.5),rnd(.06,.12),pick([0xffffff,0xc8f1f5]),9);
     if(!f.cri&&t>.26){f.cri=1;bruit.claque();c.ev-=2.5}if(t>1.08)eau();if(t>1.3)fini()}
@@ -518,6 +523,7 @@ async function sculpture(id,sec){if(SCULPT[id])return SCULPT[id];try{const r=awa
 const OUTP=OUT.clone();OUTP.defines={EPAIS:1};OUTP.uniforms=OUT.uniforms;const PEAU=encre(new T.MeshToonMaterial({vertexColors:true}));
 // formes complètes ou allégées, selon le palier
 const formes=[],forme=(m,plein,leger)=>{if(leger){formes.push([m,plein,leger]);if(QA.leger)m.geometry=leger}return m};
+function aSoi(g0){const pos=g0.attributes.position.clone(),copie=q=>{const g=new T.BufferGeometry();for(const k in q.attributes)g.setAttribute(k,k=='position'?pos:q.attributes[k]);g.setIndex(q.index);g.boundingSphere=q.boundingSphere;return g},g=copie(g0);if(g0.userData.leger)g.userData.leger=copie(g0.userData.leger);return g}
 function habillePeau(c,s,decs={}){
   // pose d'attache : bras écartés, jambes droites
   const g=[c.root,c.hips,c.torso,...c.jambes.flat(),...c.pieds,c.cape,...c.bras.flat()],sv=g.map(o=>[o.position.clone(),o.rotation.clone(),o.scale.clone()]);
@@ -526,7 +532,7 @@ function habillePeau(c,s,decs={}){
   const os=[c.hips,c.torso,...c.jambes.flat(),...c.bras.flatMap(b=>[b[0],b[1]]),...c.pieds,c.cape],sq=new T.Skeleton(os),I=new T.Matrix4();
   const pose=(geo,mat)=>{const m=new T.SkinnedMesh(geo,mat);m.frustumCulled=false;c.root.add(m);m.updateMatrixWorld(true);m.bind(sq,I);return m};
   for(const q of[PEAU,OUTP])forme(pose(s.peau,q),s.peau,s.peau.userData.leger);for(const k in decs)if(s.dec[k])pose(s.dec[k],decs[k]);
-  const fixe=(par,geo)=>{const m=new T.Mesh(geo,PEAU),o=new T.Mesh(geo,OUTP);m.add(o);par.add(m);for(const q of[m,o])forme(q,geo,geo.userData.leger)};fixe(c.tete,s.tete);c.beret=G(c.tete,0,.3,0);if(s.couvre)fixe(c.beret,s.couvre);
+  const fixe=(par,geo)=>{const m=new T.Mesh(geo,PEAU),o=new T.Mesh(geo,OUTP);m.add(o);par.add(m);for(const q of[m,o])forme(q,geo,geo.userData.leger)};fixe(c.tete,aSoi(s.tete));c.crane=c.tete.children[c.tete.children.length-1];c.beret=G(c.tete,0,.3,0);if(s.couvre)fixe(c.beret,s.couvre);
   g.forEach((o,i)=>{o.position.copy(sv[i][0]);o.rotation.copy(sv[i][1]);o.scale.copy(sv[i][2])});c.neuf=true}
 
 
@@ -541,7 +547,7 @@ LE07.z0=0;
 const HEROS=perso(1,{ep:.222,id:'joueur'});HEROS.id='joueur';HEROS.z0=OZ;HEROS.root.position.z=OZ;HEROS.root.scale.setScalar(OS);HEROS.root.visible=false;
 function vedette(ac){const v=ac?HEROS:AD.c;if(!v||A==v)return;A.root.visible=false;A=v;debout(A);if(ac)$('bub').classList.remove('on')}
 const tombe=(c,d)=>new Promise(r=>{c.cible={};c.wob=0;c.esq=null;c.chute={t:0,d,r,k:SUP==2?'dos':c.coup=='bas'?'ventre':SUP||c.coup=='haut'?'dos':'bord',h:SUP==2?6.4:2.5};if(SUP==2){tasse(c,-7);bruit.boing(1);ecrit('CATAPULTE',1.8,'#ffcf5c')}else tasse(c,4,d*2.4)});
-function debout(c){c.elan=c.et=c.ev=0;c.titube=c.mal=c.act=null;c.chute=null;c.esq=null;c.wob=0;c.cible={};c.root.visible=true;c.root.position.set(0,0,c.z0);c.root.rotation.set(0,c.face<0?Math.PI:0,0)}
+function debout(c){c.gonfle=0;c.elan=c.et=c.ev=0;c.titube=c.mal=c.act=null;c.chute=null;c.esq=null;c.wob=0;c.cible={};c.root.visible=true;c.root.position.set(0,0,c.z0);c.root.rotation.set(0,c.face<0?Math.PI:0,0)}
 
 /* ---------- particules ---------- */
 const NP=170,part=[],pm=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial(),NP);pm.frustumCulled=false;S.add(pm);
@@ -733,16 +739,23 @@ const reserve=i=>pick([...POOLS[E.manche],...gagnes()].filter(q=>!(D.on&&q=='boo
 // E.fx : {type,sur (0 toi, 1 l'autre),n}
 function poseFx(type,sur,n){finFx();const c=sur?A:J,f=E.fx={type,sur,n,c};
   if(type=='bombe'){f.g=G(c.tete,0,.62,0);const m=OBJ.bombe.mk();m.scale.setScalar(.6);f.g.add(m)}
-  else if(type=='pompe'){f.s0=c.root.scale.clone();enfle(f)}
-  else c.tete.scale.setScalar(sur?2.6:1.8)}
-const enfle=f=>f.c.root.scale.set(f.s0.x*(1+.45*f.n),f.s0.y*(1+.08*f.n),f.s0.z*(1+.45*f.n));
-function finFx(){const f=E.fx;if(!f)return;E.fx=null;f.g?.removeFromParent();if(f.s0)f.c.root.scale.copy(f.s0);if(f.type=='tete')f.c.tete.scale.setScalar(1)}
+  else if(type=='pompe')enfle(f)
+  else grossit(c,sur?2.6:1.8)}
+// grosse tête : seul le crâne grossit (au-dessus de P) ; agrandir tout le groupe étirait le cou
+function grossit(c,k){const r=k/1.12,P=.04,m=c.crane;c.beretY=m?P+(.3-P)*r:.3;c.tete.scale.setScalar(m?1.12:k);if(!m)return
+  // le modèle détaillé et le modèle léger partagent leurs sommets : on les déplace sur place
+  const a=m.geometry.attributes.position,o=a.p0||=a.clone();for(let i=0;i<a.count;i++){const x=o.getX(i),y=o.getY(i),z=o.getZ(i),f=1+(r-1)*sm(P,P+.05,y);a.setXYZ(i,x*f,y>P?P+(y-P)*f:y,z*f)}a.needsUpdate=true;m.geometry.computeBoundingSphere();
+  c.gros=r;suit(c)}
+// ce qui tient sur la tête suit sa taille, y compris ce qui s'y colle après
+function suit(c){const r=c.gros,P=.04;for(const q of c.tete.children)if(q!=c.crane&&q!=c.tournis){const u=q.userData,v=u.p0||=q.position.clone(),e=u.s0||=q.scale.clone();q.position.set(v.x*r,P+(v.y-P)*r,v.z*r);q.scale.copy(e).multiplyScalar(r)}}
+const enfle=f=>f.c.gonfle=f.n;
+function finFx(){const f=E.fx;if(!f)return;E.fx=null;f.g?.removeFromParent();f.c.gonfle=0;grossit(f.c,1.12)}
 const grosse=i=>E.fx?.type=='tete'&&E.fx.sur==i,qui=i=>i?nomA():'toi';
 // appelé à chaque coup reçu : pas de hasard ici, les deux téléphones doivent trouver la même chose
 function effet(o,i){const ty=o.type,f=E.fx;
   if(f?.type=='bombe'){if(f.sur!=i){poseFx('bombe',i,f.n);annonce('La bombe change de tête',i?`Elle est sur ${nomA()} !`:'Elle est sur toi. Touche l\'autre !',2,icones.bombe)}return}
   if(f?.type=='pompe'){if(f.sur!=i){if(!--f.n)finFx();else enfle(f);return}f.n++;enfle(f);
-    if(f.n>=3&&E.pv[i]){E.pv[i]=0;E.vole=i;ecrit('ENVOL',1.6,'#ffcf5c')}else annonce('Ça gonfle',`${i?nomA():'Tu'} ${i?'est':'es'} à ${f.n} sur 3. Toucher l'autre dégonfle.`,2,icones.pompe);return}
+    if(f.n>=3){E.pv[i]=0;E.vole=i;ecrit('ENVOL',1.6,'#ffcf5c')}else annonce('Ça gonfle',`${i?nomA():'Tu'} ${i?'est':'es'} à ${f.n} sur 3. Toucher l'autre dégonfle.`,2,icones.pompe);return}
   if(f||!E.pv[i])return;
   if(ty=='bombe'){poseFx('bombe',i,3);annonce('Bombe collée',i?`Sur ${nomA()}. Elle saute dans deux tours.`:'Sur toi. Touche l\'autre pour la refiler !',2.6,icones.bombe)}
   else if(ty=='pompe'){poseFx('pompe',i,1);annonce('Ça gonfle','Au troisième coup, envol ! Toucher l\'autre dégonfle.',2.6,icones.pompe)}
@@ -781,14 +794,13 @@ async function corde(i){if(!E.pv[0]||!E.pv[1])return;const avant=E.mode,e=$('tie
 async function arrache(c,autre){const sens=Math.sign(autre.z0-c.z0),v0=vue,t1=gt;let pose=0;
   c.penche=1;c.p.lean+=.6;sonne(c);bruit.canne();secoue=.75;temps(.05,.12);vue=c==J?'moi':'zoom';
   CO.maj=()=>{const t=gt-t1,u=clamp(t/.6),air=Math.sin(Math.PI*u),bascule=u<1?.9*air:.4*Math.max(0,1-(t-.6))*Math.sin((t-.6)*10);
-    c.wob=Math.max(c.wob||0,1.1-t*.4);c.root.position.z=c.z0+sens*.45*u;c.leve=air*1.4;c.root.rotation.x=calme?0:sens*bascule;
+    c.wob=Math.max(c.wob||0,1.1-t*.4);c.root.position.z=c.z0+sens*.45*u;c.hisse=air*1.4;c.root.rotation.x=calme?0:sens*bascule;
     if(u==1&&!pose){pose=1;tasse(c,6);secoue=.65;bruit.pasteque();plouf(0,c.z0+sens*.9,0);const q=c.torso.getWorldPosition(new T.Vector3());q.y+=.9;pop('SBAF !',q,'cri')}};
-  const f=CO.maj;await attends(1.7);const coupe=CO.maj!==f;CO.maj=null;c.leve=0;c.root.rotation.x=0;c.root.position.z=c.z0;if(!coupe)vue=v0} // coupé par un abandon : on ne touche plus à la caméra
+  const f=CO.maj;await attends(1.7);const coupe=CO.maj!==f;CO.maj=null;c.hisse=0;c.root.rotation.x=0;c.root.position.z=c.z0;if(!coupe)vue=v0} // coupé par un abandon : on ne touche plus à la caméra
 const apresCoup=async()=>{const i=E.corde;if(i==null)return;E.corde=null;await corde(i)};
 // grosse tête : ce que tu reçois en tête repart chez l'autre
 async function renvoiTete(type){await attends(.35);deFace();enMain(J,type);J.cible=arme(J,'haut');const w=await lance(J,A,'haut','haut',.55,true);J.cible={};if(w.bloque){await seauCogne(w.type,1);return}ecrit('TÊTE GÉANTE',1.6,'#ffcf5c');touche(w,1);public_(.2);await attends(.4)}
-function fxMaj(rd){CO.maj?.();const f=E.fx;if(f?.type=='bombe'&&Math.random()<rd*14){f.g.getWorldPosition(tv);grain(tv.x+.07,tv.y+.32,tv.z+.05,rnd(-.6,.6),rnd(.3,1),0,rnd(.2,.4),rnd(.03,.07),pick([0xffcf5c,0xe2412a]))}
-  const v=E.envol;if(v){v.t+=rd;v.c.root.position.y=v.y+v.t*v.t*2.6;v.c.root.rotation.z=Math.sin(v.t*14)*.25}}
+function fxMaj(rd){CO.maj?.();const f=E.fx;if(f?.type=='bombe'&&Math.random()<rd*14){f.g.getWorldPosition(tv);grain(tv.x+.07,tv.y+.32,tv.z+.05,rnd(-.6,.6),rnd(.3,1),0,rnd(.2,.4),rnd(.03,.07),pick([0xffcf5c,0xe2412a]))}}
 
 // un panneau qui dit ce qui se passe, avec l'objet en image
 let annonceN=0;function annonce(t,texte,d,img){const e=$('cad'),n=++annonceN;e.querySelector('b').textContent=t;e.querySelector('p').textContent=texte;const im=e.querySelector('img');im.hidden=!img;if(img)im.src=img;e.hidden=true;e.offsetWidth;e.hidden=false;dire(t+' '+texte);attends(d).then(()=>{if(n==annonceN)e.hidden=true})}
@@ -1020,7 +1032,7 @@ const conseil=t=>{const e=$('conseil');if(e.textContent!=t){e.textContent=t;if(t
 const geste=k=>{$('gE').style.display=k=='effet'?'':'none';$('gR').style.display=k=='rico'?'':'none';$('geste').hidden=!k};
 function neuf_(){J.bosses=0;E.tenu=[0,0];E.vexe=0;E.dmax=0;E.vuE={effet:0,rico:0};J.nc=rnd(2,4)|0;A.nc=rnd(2,4)|0;A.tenue=[...A.beret.children.length?['couvre']:[],'chaussure','chaussure',...['marcel','aldo','solange'].includes(AD.id)?['dentier']:[]];(A.chausse||[]).forEach(g=>g.removeFromParent());A.chausse=[];
   E.balVu=0}
-const finManche=()=>{for(const c of[J,A]){c.leve=0;c.root.rotation.x=0}E.astuce='';$('cad').hidden=true;annonceN++;decolle(J);decolle(A);seau.visible=false;A.trempe=0;$('eau').className='';E.nM=E.nJ=0;E.vexe=0;E.balle=0;E.imp=null;E.nuit=0;A.penche=J.penche=A.brule=0;finFx();E.corde=E.vole=null;CO.maj=null;CO.fin?.();$('tiens').classList.remove('corde');if(E.envol){E.envol.c.root.position.y=E.envol.y;E.envol.c.root.rotation.z=0;E.envol=null}};
+const finManche=()=>{for(const c of[J,A]){c.hisse=0;c.root.rotation.x=0}E.astuce='';$('cad').hidden=true;annonceN++;decolle(J);decolle(A);seau.visible=false;A.trempe=0;$('eau').className='';E.nM=E.nJ=0;E.vexe=0;E.balle=0;E.imp=null;E.nuit=0;A.penche=J.penche=A.brule=0;finFx();E.corde=E.vole=null;CO.maj=null;CO.fin?.();$('tiens').classList.remove('corde')};
 
 // vexé, l'adversaire lance ce qu'il porte
 function retire(){let t=A.tenue.shift();if(t=='couvre'){if(!A.beret.visible)return retire();A.beret.visible=false}
@@ -1241,7 +1253,7 @@ async function manche(){finManche();E.pv=[5,D.on?5:AD.pv];E.balFin=0;E.bal=!D.on
   if(neuf){appris('sol'+n_);E.astuce=n_==1?'Ton canard se balance avec toi':'Saute ! Seuls les tirs hauts t\'attrapent';await attends(.3)}else await imprevu();if(E.manche==1)await attends(.3)
   let moi=D.on?(E.manche%2==1)==D.hote:E.manche==2;while(E.pv[0]&&E.pv[1]){await(D.on?moi?tourAttaque():tourDefense():moi?tourJoueur():tourMarcel());await finTour();if(!E.pv[0]||!E.pv[1])await tiensBon(E.pv[0]?1:0);moi=!moi}
   const g=E.pv[1]?1:0,c=g?J:A;videMain(J);videMain(A);bruit.public(.5,2);hype=2;c.wob=1;vue=g?'moi':'zoom';const deja=c.titube;c.titube??=vacille(c);c.mal=null;await attends(deja?.15:.85);
-  if(!g)dit(AD.plouf,1.4);const chu=c.titube.d;c.titube=null;if(E.vole!=null){son('file2',{r:.6});E.envol={c,t:0,y:c.root.position.y};await attends(1.1);c.root.position.y=E.envol.y;c.root.rotation.z=0;E.envol=null;finFx()}bruit.chute();if(g)cri(c);await tombe(c,chu);jury(c);await attends(.55);E.win[g]++;maj();
+  if(!g)dit(AD.plouf,1.4);const chu=c.titube.d;c.titube=null;if(E.vole!=null){son('file2',{r:.6});if(g)cri(c);const vol=tombe(c,chu);c.chute.k='ballon';c.chute.pet=0;await vol;finFx()}else{bruit.chute();if(g)cri(c);await tombe(c,chu)}jury(c);await attends(.55);E.win[g]++;maj();
   const v=g?A:J;v.cible={};joue_(v,v.st.victoire);vue=g?'champion':'toi';hype=1.6;silence=gt+1.7;g?bruit.trombone():bruit.fanfare();confettis(g?OZ+1:0,g?35:80);ola();await attends(.7);message(g?'Tu es à l\'eau':nomA()+' est à l\'eau',1);if(g)attends(.3).then(()=>dit(AD.gagne));await attends(1.2);message('');$('jury').hidden=true;v.cible={};E.manche++}
 async function match(hist){vedette(0);const duo=D.on;E.coup=[];$('duels').hidden=true;HI.on=hist?1:0;E.pro=hist?HI.pro:0;E.win=[0,0];E.manche=1;E.pub=0;E.imps=duo?D.imps||[]:tireImps();$('pub').className='';$('pub').style.setProperty('--q',0);soigne();asseoir();if(duo)reglesDuo();if(hist&&(E.pub=(AD.id=='aldo'?.4:0)+(E.pro?.5:0)))$('pub').style.setProperty('--q',E.pub);$('menu').hidden=true;$('hud').hidden=false;$('choix').hidden=true;gele();while(E.win[0]<2&&E.win[1]<2)await manche();
   E.manche--;conseil('');geste('');finManche();const g=E.win[0]>E.win[1];debout(J);debout(A);vue='menu';support(0);lumiere(1);$('hud').hidden=true;$('titre').className=!g&&nomA().length>8?'res long':'res';$('titre').innerHTML=g?'Tu gagnes<br>'+E.win.join(' à '):nomA()+' gagne<br>'+[...E.win].reverse().join(' à ');if(duo)E.tuto=D.tuto;else{E.force=clamp(E.force+(g?1:-1),0,6);try{localStorage['ploufForce'+(iA?'_'+AD.id:'')]=E.force}catch{}}const neuf=!duo&&g&&!SAISON.has(AD.id);if(neuf){SAISON.add(AD.id);gardeSaison();battus.add(AD.id);try{localStorage.ploufBattus=JSON.stringify([...battus])}catch{}}if(HI.on){E.mode='scene';apres(g);return}const mot=duo?noteDuel(g):'';$('sous').textContent=(mot||(g?pick(AD.perdu):AD.gagneTxt).replaceAll(AD.nom,()=>nomA()))+(neuf&&AD.objet?' Tu repars avec : '+OBJ[AD.objet].nom.toLowerCase()+'.':'');if(g){gens('bravo',.6);gens('rire',.35,.3);hype=1.6;confettis(OZ+2,60)}$('go').textContent='Revanche';$('choix').hidden=false;fiche(1);$('menu').hidden=false;dire($('titre').innerText);E.mode='menu';if(D.mort)quitte('L\'autre joueur est parti.');else if(duo&&D.lui)$('sous').textContent+=' Revanche demandée.'}
@@ -1594,7 +1606,7 @@ function image(now){requestAnimationFrame(image);if(fige){av=now;return}const br
   const dt=rd*ts;gt+=dt;
   volsMaj(dt);pose(J,lec&&ts<.1?rd:dt);pose(A,dt);
   for(let i=minut.length;i--;)if(gt>=minut[i].t)minut.splice(i,1)[0].r();
-  if(A.saut_>0)A.saut_-=dt;const bs=clamp((A.saut_||0)/.4);A.beret.position.y=.3+(A.leve||0)+Math.sin(Math.PI*bs)*.5;A.beret.rotation.z=bs*6.28;if(J.beret)J.beret.position.y=.3+(J.leve||0);
+  if(A.saut_>0)A.saut_-=dt;const bs=clamp((A.saut_||0)/.4);A.beret.position.y=(A.beretY??.3)+(A.leve||0)+Math.sin(Math.PI*bs)*.5;A.beret.rotation.z=bs*6.28;if(J.beret)J.beret.position.y=(J.beretY??.3)+(J.leve||0);
   let vifs=0;for(let i=0;i<NP;i++){const p=part[i];if(p.v>0){vifs++;p.v-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const s=p.v>0?p.s*Math.sqrt(p.v/p.m):0;mtx.compose(tv.set(p.x,p.y,p.z),Q,sc.setScalar(s))}else mtx.makeScale(0,0,0);pm.setMatrixAt(i,mtx)}if(pm.visible=vifs>0)pm.instanceMatrix.needsUpdate=true;
   rings.forEach(r=>{if(r.visible){r.t+=dt;r.scale.setScalar(.3+r.t*r.k);if(r.t>.9)r.visible=false}});
   publicMaj(dt);bassinMaj(dt);imprevuMaj(dt);papiersMaj(dt);pressionMaj(rd);
