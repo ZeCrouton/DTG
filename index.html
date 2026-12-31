@@ -1317,20 +1317,27 @@ const aMontrer=()=>{if(!technique()||E.charge||E.nJ%2||E.lances<2)return'';const
 const technique=()=>!D.on||D.v3,gesteNeuf=()=>({q:0,s:0,tq:0,pn:0,nul:0,z:'',tk:''});
 function reconnait(z){const G=E.g,n=performance.now();if(!G||!technique())return;if(!z){G.nul=n;return}
   // au doigt, c'est suit() qui lit le geste ; ici, seulement ce qui l'annule
-  if(doigt){if(G.tk=='chandelle'?z!=G.z:G.tk&&!E.aim&&G.nul>G.tt&&n-G.nul>=400){G.tk='';G.acc=G.rev=0}return}
+  if(doigt){if(G.tk=='chandelle'?z!=G.z:G.tk&&!E.aim&&G.nul>G.tt&&n-G.nul>=400){G.tk='';G.acc=0;G.px=null}return}
   if(E.aim){const d=(DEG[z]-DEG[E.aim]+360)%360,q=d==90?1:d==270?-1:0;G.q=q&&q==G.s&&n-G.tq<400?G.q+1:q?1:0;G.s=q;G.tq=n;G.pn=0;if(G.tk=='chandelle'&&z!=G.z)G.tk='';if(G.q>=3&&G.tk!='mou')G.tk='fronde';if(G.q>=8)G.tk='mou'}
   else{const vite_=n-G.nul<400;G.tn=n;if(vite_&&z==G.z)G.pn++;else{G.pn=0;if(!vite_){G.tk='';G.q=0}}G.z=z;if(G.pn>=2&&!E.chand&&CIEL.includes(E.stock[E.sel]))G.tk='chandelle'}}
-// le doigt : on additionne ses virages. Un tour, quelle que soit sa taille ou sa vitesse, fait une fronde ; trois coups du même côté, une chandelle
-function suit_(x,y){const G=E.g,n=performance.now();if(!G||!technique()||E.toss)return;if(G.px==null){G.px=x;G.py=y;G.ts=n;G.acc=G.rev=G.len=0;return}
-  const dx=x-G.px,dy=y-G.py,l=Math.hypot(dx,dy);if(l<6)return;if(n-G.ts>500&&!G.tk){G.acc=G.rev=G.len=0;G.h=null}G.px=x;G.py=y;G.ts=n;
-  const h=Math.atan2(dy,dx);if(G.h!=null){let d=h-G.h;d-=Math.round(d/6.2832)*6.2832;
-    if(Math.abs(d)>2.1){G.rev=G.len>=15?G.rev+1:0;G.len=0;if(!G.tk)G.acc=0}else if(d*G.acc<0&&Math.abs(d)>.7)G.acc=d;else G.acc+=d;if(Math.abs(G.acc)>2.4)G.rev=0}
-  G.h=h;G.len+=l;const t=Math.abs(G.acc);
-  if(!G.tk){if(t>4.5){G.q=2;G.tq=n}if(G.rev>=2&&G.len>=15&&!E.chand){G.pn=1;G.tn=n}else if(!G.rev)G.pn=0;
-    if(t>5.2)pris('fronde');else if(G.rev>=4&&G.len>=15&&!E.chand&&CIEL.includes(E.stock[E.sel])){G.z=Math.abs(dx)>Math.abs(dy)?dx<0?'gauche':'droite':dy<0?'haut':'bas';pris('chandelle')}}
-  else if(G.tk=='fronde'&&t>18.8){G.q=9;pris('mou')}}
+// le doigt : un rond (quelle que soit sa taille ou sa vitesse) fait une fronde ; trois coups du même côté, une chandelle.
+// Un pouce ne fait pas demi-tour à angle droit : c'est la forme d'ensemble qui tranche. Allongée : des coups ; ronde : un rond.
+const axe_=v=>({d:0,e:v,a:v,b:v,s:v,n:0});
+function compte_(X,v){X.a=Math.min(X.a,v);X.b=Math.max(X.b,v);if(!X.d){if(Math.abs(v-X.s)>=12){X.d=Math.sign(v-X.s);X.e=v}}else if((v-X.e)*X.d>0)X.e=v;else if(Math.abs(v-X.e)>=Math.max(12,(X.b-X.a)*.4)){X.d*=-1;X.e=v;X.n++}}
+function suit_(x,y){const G=E.g,n=performance.now();if(!G||!technique()||E.toss||G.tk=='chandelle')return;
+  if(G.px==null||n-G.ts>650&&!G.tk){G.px=x;G.py=y;G.ts=n;G.acc=0;G.h=null;G.X=axe_(x);G.Y=axe_(y);return}
+  const dx=x-G.px,dy=y-G.py,l=Math.hypot(dx,dy);if(l<6)return;G.px=x;G.py=y;G.ts=n;compte_(G.X,x);compte_(G.Y,y);
+  const h=Math.atan2(dy,dx);if(G.h!=null){let d=h-G.h;d-=Math.round(d/6.2832)*6.2832;if(Math.abs(d)>2.1){if(!G.tk)G.acc=0}else if(d*G.acc<0&&Math.abs(d)>.7)G.acc=d;else G.acc+=d}G.h=h;
+  const t=Math.abs(G.acc),lx=G.X.b-G.X.a,ly=G.Y.b-G.Y.a,long=Math.min(lx,ly)<=Math.max(lx,ly)*.5,V=lx>ly?G.X:G.Y;
+  if(G.tk){if(G.tk=='fronde'&&t>18.8){G.q=9;pris('mou')}return}
+  if(!long&&t>4.5){G.q=2;G.tq=n}if(!long&&t>5.2){pris('fronde');return}
+  if(!long){G.pn=0;return}
+  if(V.n>=2&&!E.chand){G.pn=1;G.tn=n}
+  if(V.n>=4){if(E.chand||!CIEL.includes(E.stock[E.sel])){if(!G.dit){G.dit=1;aide(E.chand?'Une seule chandelle à la fois':'Pas de chandelle avec cet objet',1)}return}
+    // le côté visé : celui où le doigt est allé, par rapport à son départ
+    const plus=V.b-V.s,moins=V.s-V.a,c=plus>moins*1.5?1:moins>plus*1.5?-1:V.d;G.z=V==G.X?c>0?'droite':'gauche':c>0?'bas':'haut';pris('chandelle')}}
 function pris(tk){const G=E.g;G.tk=tk;G.tt=performance.now();geste('');
-  if(tk=='chandelle'){const r=rayon()*.6;doigt.x0=doigt.x-(G.z=='droite'?r:G.z=='gauche'?-r:0);doigt.y0=doigt.y-(G.z=='bas'?r:G.z=='haut'?-r:0);if(E.aim!=G.z)viser(G.z)}
+  if(tk=='chandelle'&&E.aim!=G.z)viser(G.z);
   if(E.aim){E.orig=E.dep=E.aim;aide(TK[tk]+' : relâche',1);J.cible=tk=='fronde'?TOURNE():arme(J,E.aim)}}
 // l'objet tourne au-dessus de la tête (fronde) ou saute en l'air (smash)
 const LEV_=new T.Vector3(),ROT_=new T.Quaternion();
@@ -1384,6 +1391,7 @@ function ombre(c,z,type){const o=new T.Group(),e=c==A?OS:1,m=new T.MeshBasicMate
 const oteOmbre=h=>h?.o.removeFromParent(),netCiel=()=>{oteOmbre(E.chand);oteOmbre(D.ombre);E.chand=D.ombre=null};
 async function envol(c){const m=c.obj;if(!m)return;c.obj=null;m.getWorldPosition(LEV_);S.add(m);m.position.copy(LEV_);titre('chandelle');son('siffle',{r:1.5});vent(400,1800,.5,.4);const o={m,libre:1};ruban(o,.26,COUL.chandelle);if(!calme&&vue=='jeu')vue='ciel';
   for(let i=0;i<22;i++){m.position.y+=.42;m.rotation.z+=.5;if(i==15&&vue=='ciel')vue='jeu';await attends(.03)}o.fini=1;m.removeFromParent();if(vue=='ciel')vue='jeu'}
+const chuteD=()=>(SUP==2?1.4:1.1)*vite();
 function chute_(c,cib,type,z,dur){enMain(c,type);const w=lance(c,cib,z,z,dur);const o=vols[vols.length-1];o.a.set(VOIE[z].x,8,mix(cib.z0,c.z0,.2));o.tk='chandelle';ruban(o,.3,COUL.chandelle);titre('chandelle','Ça retombe',COTE[z].toLowerCase().replace(/^./,q=>q.toUpperCase()));son('siffle');return w}
 function viser(z){if(E.mode!='vise'||z==E.aim)return;const n_=performance.now();reconnait(z);if(!z)E.nul=n_;else{if(!E.orig||!E.aim&&n_-(E.nul||0)>350)E.orig=z;E.dep=CONTRE[E.orig]==z?E.orig:z;if(E.dep!=z&&!(E.son_>n_)){E.son_=n_+300;son('clic',{r:1.2,g:.8});navigator.vibrate?.(12)}}const tk=z&&E.g?.tk;if(tk)E.orig=E.dep=z;E.aim=z;if(z&&!seau.visible){if(tk){geste('');aide(TK[tk]+' : relâche',1)}const c=E.dep!=z;if(c)geste('');if(!tk&&(c||$('aide').textContent.includes(': relâche')))aide(!c?'':z=='haut'?'Ricochet : relâche':z=='bas'?'Relâche pour tirer en piqué':'Courbe : relâche',1)}const id=++E.lu;if(D.on&&!tk)envoie({t:'vise',z});if(!z){J.cible={};if($('aide').textContent.includes(': relâche'))aide('');return}
   J.cible=tk=='fronde'?TOURNE():arme(J,z);son('clic',{g:.5});if(D.on)return;
@@ -1397,7 +1405,7 @@ function quille2(z,dur,c=J,cib=A,ecart=.2){const q={fin:gt+.3+dur};let v,non;
   q.stop=()=>{non=1;if(v){v.et='rebond';v.vit.set(rnd(-2,2),3,c==J?2:-2);bruit.quille()}};
   q.vol=(async()=>{enMain(c,'quille');c.cible=arme(c,z);await attends(ecart);if(non){videMain(c);return}jette(c,z);await attends(.1);if(non){videMain(c);return}const w=lance(c,cib,z,z,dur);v=vols[vols.length-1];attends(.2).then(()=>{if(!c.wob)c.cible={}});return w})();return q}
 async function tourJoueur(){let coups=0;E.nJ++;if(J.cage?.type=='canape'&&!await reveil()){if(E.pv[1])usure(A);await attends(.15);return}if(!D.on&&E.bal==E.nJ){E.bal=0;E.balVu=1;E.balFin=E.nJ+1;seauVa();await attends(.6)}
-  for(let n=0;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand,D_=1.1*vite(),sv=Math.random()<.45;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');const w=chute_(J,A,h.type,h.z,D_);attends(sv?D_-.24:D_*.7).then(()=>{A.esq=null;esquive(A,sv?CONTRE[h.z]:h.z,sv?0:1)});const o=await w;if(sv||o.bloque){o.et='passe';await attends(.22)}else{touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
+  for(let n=0;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand,D_=chuteD(),sv=Math.random()<.45;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');const w=chute_(J,A,h.type,h.z,D_);attends(sv?D_-.24:D_*.7).then(()=>{A.esq=null;esquive(A,sv?CONTRE[h.z]:h.z,sv?0:1)});const o=await w;if(sv||o.bloque){o.et='passe';await attends(.22)}else{touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
     E.aim=E.orig=null;E.dep=null;E.mefie=0;A.garde=null;A.cible={};if(E.pub>=1){E.pub=0;$('pub').className='';$('pub').style.setProperty('--q',0);const gd=tireGros();await cadeau(J,gd);E.stock[E.sel]=gd}cartes(n?E.sel:-1);enMain(J,E.stock[E.sel]);
     const ap=E.nJ>1&&!E.charge?!VU.has('effet')&&(E.nJ%2==0||VU.has('rico'))?'effet':!VU.has('rico')&&E.nJ>2?'rico':'':'',at=ap?'':aMontrer();geste(ap||at);aide(E.charge?'Lancer rapide':ap=='effet'?'Passe d\'un côté à l\'autre pour tirer en courbe':ap=='rico'?'Descends puis remonte pour faire un ricochet':E.lances<2?'Maintiens, vise, relâche':TRUC[at]||'',E.charge);$('vis').hidden=false;$('tray').classList.add('on');E.delai=AD.presse||6;E.fin=gt+E.delai;change('vise');
     const z=await new Promise(r=>E.vise=r);geste('');
@@ -1506,7 +1514,7 @@ const resultat=async()=>{for(;;){const m=await recois();if(m.t=='res')return m}}
 async function tourAttaque(){D.att=true;A.cmd=null;A.dz=false;let coups=0;E.nJ++;
   if(J.cage?.type=='canape'&&!await reveil()){envoie({t:'fin'});if(E.pv[1])usure(A);E.mode='';D.att=false;await attends(.15);return}
   const brule=J.brule?1:0;J.brule=0;if(brule){ecrit('UN TIR DE MOINS',1.6,'#ff6a4d');conseil('Tu t\'es brûlé les doigts : un seul tir')}
-  for(let n=brule;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');envoie({t:'tir',o:h.type,z:h.z,dep:h.z,tk:'ciel'});const vol=chute_(J,A,h.type,h.z,1.1*vite()+Math.min(.5,D.rtt/1000));const[o,x]=await Promise.all([vol,resultat()]);A.penche=A.tard=0;if(x.ok){o.et='passe';await attends(.22);if(x.tete&&grosse(1))await retourTete(h.type)}else{coups++;A.nc=x.col?1:99;touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
+  for(let n=brule;n<2&&E.pv[1]&&E.pv[0];n++){if(n==1&&E.chand&&E.nJ>E.chand.nj){const h=E.chand;oteOmbre(h);E.chand=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');envoie({t:'tir',o:h.type,z:h.z,dep:h.z,tk:'ciel'});const vol=chute_(J,A,h.type,h.z,chuteD()+Math.min(.5,D.rtt/1000));const[o,x]=await Promise.all([vol,resultat()]);A.penche=A.tard=0;if(x.ok){o.et='passe';await attends(.22);if(x.tete&&grosse(1))await retourTete(h.type)}else{coups++;A.nc=x.col?1:99;touche(o,1);await apresCoup();await attends(.42)}if(!E.pv[1]||!E.pv[0])break}
     E.aim=E.orig=null;E.dep=null;A.garde=null;A.cible={};if(E.pub>=1){E.pub=0;$('pub').className='';$('pub').style.setProperty('--q',0);const gd=tireGros();envoie({t:'cadeau',o:gd});await cadeau(J,gd);E.stock[E.sel]=gd}
     cartes(n?E.sel:-1);enMain(J,E.stock[E.sel]);envoie({t:'main',o:E.stock[E.sel]});
     const at=aMontrer();geste(at);aide(E.charge?'Lancer rapide':E.lances<2?'Maintiens, vise, relâche':TRUC[at]||'',E.charge);$('vis').hidden=false;$('tray').classList.add('on');E.delai=6;E.fin=gt+E.delai;change('vise');
@@ -1531,7 +1539,7 @@ async function tourDefense(){D.att=false;change('esquive');E.nM++;E.dmax=0;D.dit
     if(m.t=='cadeau')await cadeau(A,estGros(m.o)?m.o:'frigo');
     if(m.t=='vise')A.cible=Object.hasOwn(MIROIR,m.z)?arme(A,MIROIR[m.z]):{};
     if(m.t=='tir'&&ok&&Object.hasOwn(MIROIR,m.z)&&Object.hasOwn(MIROIR,m.dep)){const z=MIROIR[m.z],dep=MIROIR[m.dep],sp=!!m.sp,tk=m.tk=='ciel'||Object.hasOwn(TK,m.tk)?m.tk:'';
-      if(tk=='ciel'){oteOmbre(D.ombre);D.ombre=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');touches+=await encaisse(chute_(A,J,m.o,z,1.1*vite()),m.o);continue}
+      if(tk=='ciel'){oteOmbre(D.ombre);D.ombre=null;ecrit('ELLE RETOMBE',1.2,'#ffcf5c');touches+=await encaisse(chute_(A,J,m.o,z,chuteD()),m.o);continue}
       if(!A.obj||A.type!=m.o)enMain(A,m.o);
       if(tk=='chandelle'){A.gk='';jette(A,'haut');oteOmbre(D.ombre);D.ombre={o:ombre(J,z,m.o)};await envol(A);ecrit('CHANDELLE : '+COTE[z],2,'#ffcf5c');continue}
       A.gk='';A.cible={};if(tk){ecrit(TK[tk].toUpperCase(),.9,'#ffcf5c');titre(tk)}jetteTk(A,z,tk);await attends(.075);
@@ -1571,7 +1579,7 @@ function bouge(){if(!doigt)return;const x=doigt.x-doigt.x0,y=doigt.y-doigt.y0,r=
   if(Math.hypot(x,y)>16)J.tapeT=-9;
   // le centre suit le doigt ; y revenir annule, le traverser donne de l'effet
   // fronde : le centre du rond reste en place, on s'arrête sur la direction voulue
-  if(E.mode=='vise'){suit_(doigt.x,doigt.y);const k=E.g?.tk,t_=performance.now();(doigt.pts||=[]).push([doigt.x,doigt.y,t_]);while(t_-doigt.pts[0][2]>1500)doigt.pts.shift();
+  if(E.mode=='vise'){suit_(doigt.x,doigt.y);const k=E.g?.tk,t_=performance.now();if(k=='chandelle')return;(doigt.pts||=[]).push([doigt.x,doigt.y,t_]);while(t_-doigt.pts[0][2]>1500)doigt.pts.shift();
     if(k=='fronde'||k=='mou'){const B=doigt.B||=doigt.pts.reduce(etend,[1e9,-1e9,1e9,-1e9]);etend(B,[doigt.x,doigt.y]);doigt.x0=(B[0]+B[1])/2;doigt.y0=(B[2]+B[3])/2;const X=doigt.x-doigt.x0,Y=doigt.y-doigt.y0,L=Math.hypot(X,Y),R_=Math.max(12,(B[1]-B[0]+B[3]-B[2])/4);
       if(L<R_*.35)viser(null);else if(L>=R_*.55)viser(Math.abs(X)>Math.abs(Y)?X<0?'gauche':'droite':Y<0?'haut':'bas');return}
     doigt.B=null;const l=Math.hypot(x,y),m=r*.9;if(l>m){doigt.x0=doigt.x-x/l*m;doigt.y0=doigt.y-y/l*m}
