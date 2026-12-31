@@ -70,6 +70,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:
 #pause h2{font:900 76px/1.1 var(--big);color:var(--paper)}#pause p{max-width:300px;font-size:20px;text-align:center;color:var(--paper)}#pause p:empty{display:none}#pause button{width:min(300px,80vw);min-height:60px;background:var(--paper);font:900 28px/1 var(--big);display:flex;align-items:center;justify-content:center;gap:10px}#pause #reprend{background:var(--red);color:var(--paper)}
 #pause button:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 3px var(--ink)}
 .fige *{animation-play-state:paused!important}
+#cases li{min-width:0}#cases button,#menu #cases button{display:block;width:100%;min-height:56px;margin:0;padding:2px 0;background:none;color:inherit;font:inherit;line-height:1.1;text-align:center}#cases button:active{background:#1b122018}
+#fObj{width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:16px 18px 18px;border:0;background:var(--paper);color:var(--ink);text-align:center}#fObj::backdrop{background:#1b1220c0}
+#fObj img{display:block;width:96px;height:96px;margin:0 auto 4px;object-fit:contain}#fObj .non{filter:brightness(0);opacity:.22}#fObj h2{margin:0;font:900 36px/1 var(--big)}#fObj p{margin:8px 0 0;font:600 19px/1.25 var(--txt)}#fObj p:empty{display:none}#fObj #oStat{font-weight:800;color:#b0301f}#fObj #oEtat{font-size:16px;opacity:.75}
+#fObj button{width:100%;min-height:48px;margin-top:14px;background:var(--ink);color:var(--paper);font:900 24px/1 var(--big)}
+@media (max-height:480px) and (orientation:landscape){#cases button,#menu #cases button{min-height:44px}#fObj img{width:60px;height:60px}#fObj p{font-size:17px;margin-top:5px}#fObj button{min-height:44px;margin-top:8px}}
 </style>
 <div id="lines" class="over"></div>
 <div id="jus" class="over"></div>
@@ -184,6 +189,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:
 @media (max-height:480px) and (orientation:landscape){#accueil{max-width:min(320px,40vw)}#accueil #hist{font-size:32px;padding:10px 16px 12px}#accueil button{font-size:20px;min-height:48px}#objets summary{font-size:19px;min-height:36px;line-height:36px}#menu:has(#objets[open]) h1{display:none}#menu:has(#objets[open]){justify-content:flex-end;padding-block:8px}#cases{grid-template-columns:repeat(9,1fr)}#cases span{display:none}#menu #raz{font-size:12px;min-height:24px;padding:2px 0;margin:0 0 0 auto}#menu #legende{font-size:11px}#cases img{width:100%;max-width:28px;height:28px;object-fit:contain}#cases{font-size:11px;margin:0}#moi{font-size:20px}#moi input{height:36px;font-size:22px}#prog{padding-block:12px;gap:8px}#prog>*{max-width:760px}#prog h2{font-size:32px}#affiches{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(68px,1fr)}#affiches h3{font-size:22px}#affiches span{font-size:15px;margin-top:1px}#progR,#nouv{min-height:44px}#suite{min-height:92px;padding-block:12px;font-size:21px}#rep{grid-template-columns:1fr 1fr}}
 </style>
 <div id="scene" hidden><button id="sort">Quitter</button><button id="passe">Passer</button><div id="boite"><b id="nomS"></b><button id="suite"><img id="imgS" alt="" hidden><p id="texteS" aria-hidden="true"><span></span><span></span></p></button><div id="rep" hidden><button><span></span><small></small></button><button><span></span><small></small></button></div></div></div>
+<dialog id="fObj" aria-labelledby="oNom"><img id="oImg" alt=""><h2 id="oNom"></h2><p id="oStat"></p><p id="oDit"></p><p id="oEtat"></p><button id="oFerme">Fermer</button></dialog>
 <div id="duels" hidden><h2>Nos duels</h2><ul id="liste"></ul><button id="ferme">Retour</button></div>
 <div id="prog" hidden><h2 id="progT"></h2><div id="affiches"></div><div id="basP"><button id="nouv" hidden>Nouvelle saison</button><button id="progR">Retour</button></div></div>
 <style>
@@ -1441,7 +1447,7 @@ const fin=e=>{if(!doigt||e&&e.pointerId!=doigt.id)return;const n=performance.now
   if(E.aim){const t=n-E.toss;if(E.toss&&t<1400&&n-d.t<300&&E.g)E.g.tk=t>600&&t<1050?'smash':'mou';lacher()}
   // un simple toucher : l'objet saute, à frapper d'un coup sec
   else if(!d.hors&&technique()&&n-E.vise0>300&&n-d.t<220&&Math.hypot(d.x-d.sx,d.y-d.sy)<16){E.toss=n;aide('Frappe quand il retombe !',1);bruit.hop()}};
-addEventListener('pointerdown',e=>{audio();if(fige||e.target.closest('#photo,#selfie,#scene,#prog,#duels,#bDuels,#accueil,#go,#duo,#outils,.son,#choix,#code,#inst'))return;if(E.mode=='corde'){CO.n++;bruit.tap();return}if(E.mode=='tiens'){tape_(e.clientX<W/2?'gauche':'droite');return}if(doigt)return;const n=performance.now();if(E.mode=='vise'){E.orig=null;E.g=gesteNeuf()}doigt={hors:!!e.target.closest('.obj,button'),t:n,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sx:e.clientX,sy:e.clientY,danse:E.mode!='vise'&&n-tape.t<320&&Math.hypot(e.clientX-tape.x,e.clientY-tape.y)<60};trace=[[performance.now(),e.clientY]];if(!doigt.danse)doigt.o=tete()});
+addEventListener('pointerdown',e=>{audio();if(fige||e.target.closest('#fObj,#photo,#selfie,#scene,#prog,#duels,#bDuels,#accueil,#go,#duo,#outils,.son,#choix,#code,#inst'))return;if(E.mode=='corde'){CO.n++;bruit.tap();return}if(E.mode=='tiens'){tape_(e.clientX<W/2?'gauche':'droite');return}if(doigt)return;const n=performance.now();if(E.mode=='vise'){E.orig=null;E.g=gesteNeuf()}doigt={hors:!!e.target.closest('.obj,button'),t:n,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sx:e.clientX,sy:e.clientY,danse:E.mode!='vise'&&n-tape.t<320&&Math.hypot(e.clientX-tape.x,e.clientY-tape.y)<60};trace=[[performance.now(),e.clientY]];if(!doigt.danse)doigt.o=tete()});
 addEventListener('pointermove',e=>{if(!doigt||e.pointerId!=doigt.id)return;doigt.x=e.clientX;doigt.y=e.clientY;bouge()});
 addEventListener('pointerup',fin);addEventListener('pointercancel',e=>{if(doigt&&e.pointerId==doigt.id){doigt=null;J.cmd={x:0,y:0};viser(null)}});
 const FL={ArrowUp:'haut',ArrowDown:'bas',ArrowLeft:'gauche',ArrowRight:'droite'};
@@ -1560,9 +1566,15 @@ if(HI.faits.has('aldo')&&ADVS.some(a=>!HI.faits.has(a.id))){HI.faits.delete('ald
 const prochain=()=>ORDRE.find(i=>!HI.faits.has(ADVS[i].id))??-1;
 for(const k of deja_('ploufSaison')?lu_('ploufSaison'):HI.faits)SAISON.add(k);
 const gardeSaison=()=>garde_('ploufSaison',JSON.stringify([...SAISON]));gardeSaison();
+// la fiche d'un objet ; pas encore gagné, il garde son secret
+function voirObjet(a,s,d){const k=a.objet,o=OBJ[k],a_=s||d;$('oImg').src=icones[k];$('oImg').className=a_?'':'non';$('oNom').textContent=a_?o.nom:'À gagner';
+  $('oStat').textContent=a_?`${k=='bombe'?'2 vies à l\'explosion':'Enlève '+o.deg+' vie'+(o.deg>1?'s':'')}, ${o.dur<.85?'tir rapide':o.dur>1.05?'tir lent':'vitesse moyenne'}`:'';
+  $('oDit').textContent=a_?PRIXDIT[k]:`Bats ${a.nom} pour découvrir son objet.`;$('oEtat').textContent=d&&!s?`Utilisable à deux. En solo, bats encore ${a.nom} pour retrouver cet objet.`:'';
+  audio();bruit.tap();$('fObj').showModal()}
+$('oFerme').onclick=()=>$('fObj').close();$('fObj').onclick=e=>{if(e.target==$('fObj')){const q=e.target.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)e.target.close()}};
 // à l'accueil : ce que tu as gagné, et qui battre pour le reste
 function mesObjets(){$('cases').replaceChildren(...ADVS.filter(a=>a.objet).map(a=>{const e=document.createElement('li'),im=document.createElement('img'),t=document.createElement('span'),s=SAISON.has(a.id),d=battus.has(a.id);
-  e.className=s?'':d?'deux':'non';im.src=icones[a.objet];im.alt=OBJ[a.objet].nom;t.textContent=s||d?OBJ[a.objet].nom:a.nom;e.setAttribute('aria-label',OBJ[a.objet].nom+(s?', gagné cette saison':d?', utilisable à deux':', bats '+a.nom));e.append(im,t);return e}));
+  e.className=s?'':d?'deux':'non';im.src=icones[a.objet];t.textContent=s||d?OBJ[a.objet].nom:a.nom;const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s||d?OBJ[a.objet].nom+(s?', gagné cette saison':', utilisable à deux'):'Objet à gagner, bats '+a.nom);b.setAttribute('aria-haspopup','dialog');b.onclick=()=>voirObjet(a,s,d);im.alt='';b.append(im,t);e.append(b);return e}));
   const P=ADVS.filter(a=>a.objet&&!SAISON.has(a.id)),deux=P.some(a=>battus.has(a.id)),bats=P.some(a=>!battus.has(a.id));
   $('nbObj').textContent=ADVS.filter(a=>a.objet&&SAISON.has(a.id)).length+'/'+ADVS.filter(a=>a.objet).length;
   $('legende').textContent=[deux&&'Pâle : à deux.',bats&&'Ombre : à gagner.'].filter(Boolean).join(' ')}
