@@ -1616,7 +1616,7 @@ addEventListener('pagehide',()=>{try{D.conn?.close()}catch{}});
 const DEG={haut:0,droite:90,bas:180,gauche:270},VEC={haut:[0,-1],droite:[1,0],bas:[0,1],gauche:[-1,0]};
 function fleche(d){const e=$('dir');e.hidden=!d;if(d){e.style.setProperty('--r',DEG[d]+'deg');e.style.setProperty('--dx',VEC[d][0]*26+'px');e.style.setProperty('--dy',VEC[d][1]*26+'px')}}
 let doigt=null,trace=[];const rayon=()=>clamp(Math.min(W,H)*.16,44,80),touches={};
-function change(m){E.mode=m;if(m=='vise'){E.vise0=performance.now();E.toss=0;E.g=gesteNeuf()}if(doigt&&!(m=='esquive'&&performance.now()-doigt.t<260)){doigt.x0=doigt.x;doigt.y0=doigt.y;trace=[]}J.cmd={x:0,y:0};clavier()}
+function change(m){E.mode=m;if(m=='vise'){E.vise0=performance.now();E.toss=0;E.g=gesteNeuf()}if(doigt&&!(m=='esquive'&&performance.now()-doigt.t<260)){doigt.x0=doigt.x;doigt.y0=doigt.y;trace=[[performance.now(),doigt.y,doigt.x]]}J.cmd={x:0,y:0};clavier()}
 function sauter(tard){if(J.tard&&!tard){attends(.1).then(()=>sauter(1));return}if(E.mode=='esquive'&&!(J.glisse>0)&&esquive(J,'haut')){J.perche=2;if(D.on)envoie({t:'saut'})}}
 const etend=(B,[a,b])=>{B[0]=Math.min(B[0],a);B[1]=Math.max(B[1],a);B[2]=Math.min(B[2],b);B[3]=Math.max(B[3],b);return B};
 function bouge(){if(!doigt)return;const x=doigt.x-doigt.x0,y=doigt.y-doigt.y0,r=rayon();
@@ -1631,15 +1631,19 @@ function bouge(){if(!doigt)return;const x=doigt.x-doigt.x0,y=doigt.y-doigt.y0,r=
     doigt.B=null;const l=Math.hypot(x,y),m=r*.9;if(l>m){doigt.x0=doigt.x-x/l*m;doigt.y0=doigt.y-y/l*m}
     if(l<r*.25)viser(null);else if(l>=r*.38)viser(Math.abs(x)>Math.abs(y)?x<0?'gauche':'droite':y<0?'haut':'bas');return}
   if(doigt.danse){if(Math.hypot(x,y)<16)return;doigt.danse=false}
-  const t=performance.now();trace.push([t,doigt.y]);while(trace.length&&t-trace[0][0]>130)trace.shift();
-  if(y<-r*.5||y<-12&&Math.max(...trace.map(q=>q[1]))-doigt.y>28){sauter();doigt.y0=doigt.y;trace=[];return}
+  // saut : seulement si le doigt monte franchement. Un pouce qui part sur le côté remonte en arc : ce n'est pas un saut
+  const t=performance.now();trace.push([t,doigt.y,doigt.x]);while(trace.length>2&&t-trace[0][0]>130)trace.shift();
+  const bas_=trace.reduce((m,q)=>q[1]>=m[1]?q:m),monte=bas_[1]-doigt.y,cote_=Math.abs(doigt.x-bas_[2]),droit=monte>cote_*1.4;
+  if(droit&&(y<-r*.5&&monte>8||y<-12&&monte>28)){sauter();doigt.y0=doigt.y;trace=[[t,doigt.y,doigt.x]];return}
+  // la dérive vers le haut d'un geste de côté ne s'accumule pas jusqu'au saut suivant
+  if(!droit&&cote_>8&&doigt.y-doigt.y0<-r*.3)doigt.y0=doigt.y+r*.3;
   const f=v=>Math.sign(v)*clamp((Math.abs(v)-5)/r);let a=f(x),b=Math.max(0,f(y)),l=Math.hypot(a,b);if(l>1){a/=l;b/=l}J.cmd={x:J.inv?-a:a,y:b}}
 let tape={t:-1e3,x:0,y:0};
 const fin=e=>{if(!doigt||e&&e.pointerId!=doigt.id)return;const n=performance.now();if(E.mode!='vise'&&n-doigt.t<250&&Math.hypot(doigt.x-doigt.sx,doigt.y-doigt.sy)<16)tape={t:n,x:doigt.x,y:doigt.y};const d=doigt;doigt=null;J.cmd={x:0,y:0};if(E.mode!='vise')return;
   if(E.aim){const t=d.t-E.toss;if(E.toss&&t<1250&&n-d.t<380&&E.g)E.g.tk=t>480&&t<1000?'smash':'mou';lacher()}
   // un simple toucher : l'objet saute, à frapper d'un coup sec
   else if(!d.hors&&technique()&&n-E.vise0>300&&n-d.t<220&&Math.hypot(d.x-d.sx,d.y-d.sy)<16){E.toss=n;aide('Frappe quand il retombe !',1);bruit.hop()}};
-addEventListener('pointerdown',e=>{audio();if(fige||e.target.closest('#fObj,#photo,#selfie,#scene,#prog,#duels,#bDuels,#accueil,#go,#duo,#outils,.son,#choix,#code,#inst'))return;if(E.mode=='corde'){CO.n++;bruit.tap();return}if(E.mode=='tiens'){tape_(e.clientX<W/2?'gauche':'droite');return}if(doigt)return;const n=performance.now();if(E.mode=='vise'){E.orig=null;E.g=gesteNeuf()}doigt={hors:!!e.target.closest('.obj,button'),t:n,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sx:e.clientX,sy:e.clientY,danse:E.mode!='vise'&&n-tape.t<320&&Math.hypot(e.clientX-tape.x,e.clientY-tape.y)<60};trace=[[performance.now(),e.clientY]];if(!doigt.danse)doigt.o=tete()});
+addEventListener('pointerdown',e=>{audio();if(fige||e.target.closest('#fObj,#photo,#selfie,#scene,#prog,#duels,#bDuels,#accueil,#go,#duo,#outils,.son,#choix,#code,#inst'))return;if(E.mode=='corde'){CO.n++;bruit.tap();return}if(E.mode=='tiens'){tape_(e.clientX<W/2?'gauche':'droite');return}if(doigt)return;const n=performance.now();if(E.mode=='vise'){E.orig=null;E.g=gesteNeuf()}doigt={hors:!!e.target.closest('.obj,button'),t:n,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,sx:e.clientX,sy:e.clientY,danse:E.mode!='vise'&&n-tape.t<320&&Math.hypot(e.clientX-tape.x,e.clientY-tape.y)<60};trace=[[performance.now(),e.clientY,e.clientX]];if(!doigt.danse)doigt.o=tete()});
 addEventListener('pointermove',e=>{if(!doigt||e.pointerId!=doigt.id)return;doigt.x=e.clientX;doigt.y=e.clientY;bouge()});
 addEventListener('pointerup',fin);addEventListener('pointercancel',e=>{if(doigt&&e.pointerId==doigt.id){doigt=null;J.cmd={x:0,y:0};viser(null)}});
 const FL={ArrowUp:'haut',ArrowDown:'bas',ArrowLeft:'gauche',ArrowRight:'droite'};
