@@ -494,6 +494,29 @@ const DANSES=[
  t=>{const a=S_(t*15);return{vr:Math.PI,rx:-.75,lx:-.75,ry:.3,ly:-.3,rz:-.3,lz:.3,re:-.5,le:-.5,bend:.62,hx:-.55,ty:.9,tz:.3,hs:a*.12,hw:a*.4,hr:a*.34,crouch:.4,pas:.02,ec:.14}},
  // le moulin à vent, en sautant d'une patte sur l'autre
  t=>{const a=S_(t*6.5);return{moul:enroule(-t*13),ry:0,ly:0,rz:-.4,lz:.4,re:-.1,le:-.1,twist:a*.55,hs:a*.16,tz:-a*.3,hx:-.1,crouch:.16,hop:Math.abs(a)*.14,kg:Math.max(0,a)*.45,kd:Math.max(0,-a)*.45}}];
+// chaque champion a sa danse à lui ; le 07 pioche dans les six ci-dessus
+const danse=(c,n)=>DANSE_DE[c.id]||DANSES[n%DANSES.length];
+const DANSE_DE={
+ // Marcel : le lasso à jambon, une main sur les reins
+ marcel:t=>{const a=S_(t*9),b=Math.cos(t*9);return{rx:-2.85+b*.35,rz:-.55-a*.5,ry:0,re:-.5,lx:.75,lz:.35,ly:-1.2,le:-1.6,hf:Math.max(0,a)*.14,bend:-.12-a*.18,hr:b*.16,hs:a*.09,crouch:.25+Math.abs(a)*.12,ec:.1,tz:b*.18,hop:Math.max(0,a)*.04}},
+ // Solange : la théière, très digne, qui verse de plus en plus
+ solange:t=>{const a=S_(t*4.2),v=sm(.1,.8,a);return{...HANCHE_G,rx:-.35,rz:-1.45,ry:0,re:-1.15+v*.9,lean:0,hr:-v*.4,hs:v*.12,tz:v*.5+S_(t*17)*.03,hx:-.28,bend:-.06,crouch:.08+Math.abs(S_(t*8.4))*.07,pas:.02,ec:-.03,kd:Math.max(0,a)*.5,hop:Math.abs(S_(t*8.4))*.06}},
+ // Dédé : il montre ses muscles, un côté puis l'autre, et fait sauter les pecs
+ dede:t=>{const q=Math.floor(t*2.2)%3,a=Math.abs(S_(t*13)),g=q!=1,d=q!=2;return{rx:d?0:-1.2,rz:d?-1.55:.35,ry:d?-1.5:.9,re:d?-2.25-a*.2:-1.7,lx:g?0:-1.2,lz:g?1.55:-.35,ly:g?1.5:-.9,le:g?-2.25-a*.2:-1.7,twist:(q==1?.55:q==2?-.55:0),bend:-.16+a*.1,hx:-.15,tz:q==1?-.25:q==2?.25:0,crouch:.18+a*.08,ec:.14,pas:.04,hop:a*.03}},
+ // Mina : les sauts en étoile
+ mina:t=>{const a=sm(-.6,.6,S_(t*9));return{rx:-.15,lx:-.15,ry:0,ly:0,rz:-.2-a*2.55,lz:.2+a*2.55,re:-.15,le:-.15,ec:a*.27,pas:.01,crouch:.08+(1-a)*.16,bend:-.05,hop:Math.abs(Math.cos(t*9))*.2,tz:S_(t*4.5)*.25}},
+ // Zoltan : abracadabra, les bras en serpent, puis il disparaît presque dans un tour
+ zoltan:t=>{const a=S_(t*8),b=S_(t*8+2),u=(t%3.2)/.7;return{vr:u<1?enroule(u*Math.PI*2):0,rx:-1.5+a*.45,lx:-1.5-a*.45,ry:b*.7,ly:b*.7,rz:-.3,lz:.3,re:-.7-b*.6,le:-.7+b*.6,hs:a*.14,hr:-a*.22,tz:b*.3,twist:a*.3,bend:.14,crouch:.24+b*.08,pas:.14}},
+ // Aldo : la fièvre du samedi soir
+ aldo:t=>{const h=S_(t*6.5)>0;return{rx:h?-2.5:-.9,rz:h?-.75:.65,ry:0,re:-.05,lx:.25,lz:.72,ly:-1.05,le:-1.7,hs:h?-.17:.15,hr:h?-.24:.2,twist:h?-.3:.5,tz:h?-.2:.25,hx:h?-.3:.2,crouch:.16+Math.abs(S_(t*13))*.12,bend:h?-.12:.12,pas:.13,ec:.08,kg:h?.22:0}},
+ // Colette : elle se ramasse, la mèche grésille, et boum
+ colette:t=>{const u=(t%1.25)/1.25,boum=u>.55;return boum?{rx:-2.9,lx:-2.9,rz:-.75-S_(t*30)*.12,lz:.75+S_(t*30)*.12,ry:0,ly:0,re:-.08,le:-.08,bend:-.22,hx:-.35,crouch:.02,pas:.02,ec:.15,hop:Math.sin(Math.PI*(u-.55)/.45)*.55}:{rx:.55,lx:.55,rz:-.35,lz:.35,ry:0,ly:0,re:-.3,le:-.3,bend:.6,hx:-.3,crouch:.45,hs:S_(t*40)*.035,tz:S_(t*37)*.06}},
+ // Nadia : le vélo sans vélo
+ nadia:t=>{const a=S_(t*11);return{rx:-1.15,lx:-1.15,ry:.15,ly:-.15,rz:-.2,lz:.2,re:-.75+a*.12,le:-.75-a*.12,bend:.4,hx:-.45,crouch:.42,hs:a*.07,hr:a*.1,tz:a*.14,pas:.02,kg:Math.max(0,a)*.75,kd:Math.max(0,-a)*.75,hop:Math.abs(a)*.03}},
+ // Pipette : le robot qui bogue
+ pipette:t=>{const q=Math.floor(t*3.6)%4,b=(t%3.6)>3?S_(t*50)*.25:0,K=[[0,-1.5,-1.55,0],[-1.5,0,0,-1.55],[-1.5,-1.5,-1.55,-1.55],[0,0,-1.55,-1.55]][q];return{rx:K[0]+b,lx:K[1]-b,re:K[2],le:K[3],ry:0,ly:0,rz:q==3?-1.5:-.2,lz:q==3?1.5:.2,twist:[.55,-.55,0,0][q],ty:[-.7,.7,0,0][q],tz:[0,0,.38,-.38][q]+b,bend:q==2?.35:0,crouch:[.1,.1,.34,.18][q],pas:.02,ec:.04}},
+ // Josette : la brasse, puis elle se pince le nez et coule en se tortillant
+ josette:t=>{const u=t%3.4;if(u<1.9){const a=S_(t*7),o=sm(-1,1,Math.cos(t*7));return{rx:-1.5-a*.25,lx:-1.5-a*.25,ry:0,ly:0,rz:.15-o*1.5,lz:-.15+o*1.5,re:-1.4+o*1.25,le:-1.4+o*1.25,bend:.35,hx:-.4,crouch:.18+a*.08,hs:S_(t*3.5)*.1}}const p=sm(1.9,3.2,u);return{rx:-1.35,ry:.85,rz:.15,re:-2.35,lx:-2.9,ly:0,lz:.25+S_(t*12)*.25,le:-.15,crouch:.06+p*.39,hs:S_(t*14)*.1,hr:S_(t*14)*.22,tz:S_(t*7)*.25,twist:S_(t*7)*.3,hx:-.1}}};
 const fete=c=>{c.fete={t:0,n:Math.random()*DANSES.length|0}};
 function pose(c,dt){const st=c.st,t={...REPOS,...st.repos},p=c.p,v=c.v;let k=13,saut=0,tuck=0,n=gt*2.4+c.seed;
   t.bend+=Math.sin(n)*.025;t.crouch+=Math.sin(n)*.025;t.twist+=Math.sin(n*.29+1)*.05;t.hs+=Math.sin(n*.33)*.02;t.ty+=Math.sin(n*.21)*.08;st.vie?.(t);
@@ -516,7 +539,7 @@ function pose(c,dt){const st=c.st,t={...REPOS,...st.repos},p=c.p,v=c.v;let k=13,
   if(D.on&&D.att&&c==A&&c.cmd&&(!c.esq||c.esq.h&&c.esq.t>c.esq.D)){const{x,y}=c.cmd,w=Math.abs(x);if(w>.02||y>.02){k=c.tard?7:34;c.act=null;if(w>.02)penche(Math.sign(x),w);for(const q in BAS_)t[q]=mix(t[q],BAS_[q],y)}}
   let fo=null,ff=0;{const F=c.fete;if(F){F.t+=dt;if(F.t>4.2||c.chute)c.fete=null;else ff=sm(.5,.75,F.t)*(1-sm(3.9,4.2,F.t))}
   const d=(c==J||D.on)&&c.danse>0?c.danse:0,f=Math.max(d,ff);
-  if(f>0){fo=DANSES[(d>=ff?c.nd||0:c.fete.n)%DANSES.length](gt);k=Math.max(k,28);c.act=null;for(const e in fo)if(e in REPOS)t[e]=mix(t[e],fo[e],f);ff=f}}
+  if(f>0){fo=danse(c,d>=ff?c.nd||0:c.fete.n)(gt);k=Math.max(k,28);c.act=null;for(const e in fo)if(e in REPOS)t[e]=mix(t[e],fo[e],f);ff=f}}
   if(c.vif>0){c.vif-=dt;k=36}
   if(c.penche||c.tard&&c==A)t.lean+=Math.sin(gt*5)*.24;
   if(c.wob>0){c.wob=Math.max(0,c.wob-dt*.95);const w=c.wob*c.wob;k=Math.max(k,24);t.lean+=Math.sin(gt*13)*.7*w;t.rx=mix(t.rx,-1.6+Math.sin(gt*20)*1.5,w);t.lx=mix(t.lx,-1.6-Math.sin(gt*20)*1.5,w);t.rz=mix(t.rz,-1.2,w);t.lz=mix(t.lz,1.2,w);t.re=mix(t.re,-.4,w);t.le=mix(t.le,-.4,w);t.lv+=Math.sin(gt*13)*w}
@@ -564,7 +587,7 @@ function chute(c,dt){const f=c.chute,r=c.root,p=c.p,F=c.face,y0=F<0?Math.PI:0,s=
     if(f.eau)r.position.y=f.y+Math.sin((t-f.t1)*14)*.03-Math.max(0,t-f.t1-.38)**2*9;r.rotation.set(F*a,y0,0);p.rx=p.lx=mix(-2.4,-.15,sm(.1,.5,t));p.rz=-1.62;p.lz=1.62;p.re=p.le=-.08;p.bend=-.12;p.hx=-.45;p.lean=0;if(f.eau&&t-f.t1>.68)fini()}
   else{const y=f.h*t-6.5*t*t;r.position.set(f.d*t*1.05,y,c.z0-F*t*.6);r.rotation.set(-F*(t*1.2+t*t*2.2),y0,-f.d*t*.5);p.rx=gt*21%6.28-3.14;p.lx=(gt*21+3.14)%6.28-3.14;p.rz=-.55;p.lz=.55;p.re=p.le=-.1;p.bend=-.3;c.ev+=dt*14;if(y<POOL-.3){eau();fini()}}}
 /* Mina jongle dès qu'elle a les mains libres */
-const QUI=[];function jongle(dt){const on=A&&A.st.jongle&&A.root.visible&&!A.obj&&!A.esq&&!A.wob&&!A.chute&&!A.mal&&!A.act&&(E.mode=='menu'||E.mode=='vise')&&!A.garde;if(on&&!QUI.length)for(let i=0;i<3;i++){const m=OBJ.quille.mk();m.scale.setScalar(.36);S.add(m);QUI.push(m)}
+const QUI=[];function jongle(dt){const on=A&&A.st.jongle&&A.root.visible&&!A.fete&&!(A.danse>0)&&!A.obj&&!A.esq&&!A.wob&&!A.chute&&!A.mal&&!A.act&&(E.mode=='menu'||E.mode=='vise')&&!A.garde;if(on&&!QUI.length)for(let i=0;i<3;i++){const m=OBJ.quille.mk();m.scale.setScalar(.36);S.add(m);QUI.push(m)}
   QUI.forEach((m,i)=>{m.visible=!!on;if(!on)return;const u=(gt*.95+i/3)%1,b=(gt*.95+i/3|0)%2,h=A.bras.map(x=>x[2].getWorldPosition(new T.Vector3())),a=h[b],c=h[1-b];m.position.lerpVectors(a,c,u);m.position.y+=.72*4*u*(1-u)+.06;m.position.z+=.2;m.position.x+=(b?1:-1)*.12*Math.sin(u*3.14);m.rotation.set(0,0,u*9*(b?1:-1))});if(on){A.cible.__=0;delete A.cible.__;A.p.rx+=Math.sin(gt*5.97)*.02;A.p.lx-=Math.sin(gt*5.97)*.02}}
 
 /* ---------- personnages sculptés : une seule peau posée sur le squelette ---------- */
@@ -1882,7 +1905,7 @@ ecrit('DTG');
  for(const t in OBJ){const m=OBJ[t].mk();if(t=='poele')m.rotation.z=.7;if(t=='tarte')m.rotation.set(.75,-.4,0);if(t=='boomerang')m.rotation.z=.5;if(t=='theiere')m.rotation.set(.25,-.3,0);if(t=='carton'){m.rotation.set(.35,-.5,0);m.scale.setScalar(.95)}if(t=='quille')m.rotation.z=-.6;if(t=='boule')m.scale.setScalar(1.6);if(t=='frigo'){m.rotation.z=-1.4;m.rotation.y=-.5;m.scale.setScalar(.72)}if(t=='toilettes'||t=='distributeur'){m.rotation.y=-.5;m.scale.setScalar(.74)}if(t=='machine')m.rotation.set(.2,-.5,0);if(t=='canape'){m.rotation.set(.25,-.35,0);m.scale.setScalar(.72)}if(t=='elephant'){m.rotation.y=.6;m.scale.setScalar(.85)}if(t=='canette')m.scale.setScalar(2.4);if(t=='poule'){m.rotation.y=.9;m.userData.ailes.forEach(a=>a.rotation.z=-a.userData.s*1.1)}const b=new T.Box3().setFromObject(m).getCenter(new T.Vector3());k.lookAt(b);s.add(m);R.render(s,k);icones[t]=$('c').toDataURL();s.remove(m)}OUT.uniforms.w.value=.0058}
 taille();maj();cartes();$('go').disabled=false;$('go').textContent='Jouer';fiche();requestAnimationFrame(image);
 if(EN_LIGNE)try{navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});const s=sessionStorage.dtgSuite;delete sessionStorage.dtgSuite;if(s&&E.mode=='menu')s[0]=='s'?soiree(+s.slice(1)):$(s=='h'?'hist':'go').click()}catch{}
-window.plouf={DANSES,fete,GROS,poseGros,oteGros,rafale,REVEIL,CO,pause,get fige(){return fige},get muet(){return muet},tete,encaisse,tiensBon,tape_,SE,TB,support,get SUP(){return SUP},instable,sauf,get vue(){return vue},set vue(v){vue=v},R,RAF,CAN,LIEU,confettis,tombe,debout,esquive,imprevu,pressionMaj,bruit,gens,sons:()=>({AC,vol,BAN}),attends,vite,montee,get gt(){return gt},vaPalier,mesure,FLU,get palier(){return palier},D,VU,OBJ,colle,decolle,seauVa,retire,finManche,neuf_,STYLES,sculpture,joue_,jette,arme,adversaire,ADVS,get AD(){return AD},get A(){return A},lumiere,touche,cadeau,ecrit,lance,enMain,E,get J(){return J},incarne,PA,public_,annonce,nomme,get NOM(){return NOM},nomPropre,GAG,GAGS,sonne,dents,crie,jury,vols,CONTRE,sauter,viser,lacher,cartes,HI,HIST,soiree,programme,avance,banc,TETE,PHO,recuTete,recu,majTetes};
+window.plouf={DANSES,DANSE_DE,fete,GROS,poseGros,oteGros,rafale,REVEIL,CO,pause,get fige(){return fige},get muet(){return muet},tete,encaisse,tiensBon,tape_,SE,TB,support,get SUP(){return SUP},instable,sauf,get vue(){return vue},set vue(v){vue=v},R,RAF,CAN,LIEU,confettis,tombe,debout,esquive,imprevu,pressionMaj,bruit,gens,sons:()=>({AC,vol,BAN}),attends,vite,montee,get gt(){return gt},vaPalier,mesure,FLU,get palier(){return palier},D,VU,OBJ,colle,decolle,seauVa,retire,finManche,neuf_,STYLES,sculpture,joue_,jette,arme,adversaire,ADVS,get AD(){return AD},get A(){return A},lumiere,touche,cadeau,ecrit,lance,enMain,E,get J(){return J},incarne,PA,public_,annonce,nomme,get NOM(){return NOM},nomPropre,GAG,GAGS,sonne,dents,crie,jury,vols,CONTRE,sauter,viser,lacher,cartes,HI,HIST,soiree,programme,avance,banc,TETE,PHO,recuTete,recu,majTetes};
 </script>
 </body>
 </html>
